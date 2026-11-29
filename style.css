@@ -356,6 +356,9 @@ body.wide .wrap{max-width:1100px}
  .tn-two,.geo-split,.factors{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:560px){.n-gallery{grid-template-columns:minmax(0,1fr)}}
+/* facts date */
+.facts-asof{margin:-4px 0 22px;font-size:.78rem;color:var(--muted);text-align:right}
+@media (max-width:620px){.facts-asof{text-align:left}}
 /* motion */
 :root{--ease:cubic-bezier(.2,.7,.2,1)}
 .nav a{position:relative}
