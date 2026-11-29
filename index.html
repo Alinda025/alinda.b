@@ -1,1175 +1,324 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alinda Bhattacharjee</title>
-<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
-<link rel="icon" href="favicon.ico" sizes="48x48">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alinda Bhattacharjee · BIM System Engineer</title>
+<meta name="description" content="Alinda Bhattacharjee: BIM System Engineer working on building energy, HVAC design, prefabrication and digital construction models for Dutch buildings, with research in UAV photogrammetry and 4D BIM.">
+<meta name="theme-color" content="#0B1120">
+<link rel="icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style>
-/* Layout: publisher-style journal homepage — utility header, navy masthead with overlapping cover, journal nav, info strip, 60/40 body, listing sections, footer */
-:root{
-  --bg:#ffffff; --fg:#2e2e2e; --muted:#505050; --faint:#6b6b6b;
-  --panel:#f4f4f4; --strip:#eaf4fb; --rule:#dcdcdc;
-  --navy:#1f2d7b; --on-navy:#ffffff; --on-navy-dim:rgba(255,255,255,.55);
-  --link:#0c7dbb; --link-strong:#0a6aa0; --brand:#e9711c;
-  --cover-bg:#e7edf3; --cover-ink:#1f2d7b; --cover-dot:rgba(31,45,123,.22);
-  --font:"Times New Roman",Times,"Liberation Serif","Nimbus Roman",serif;
-  --wrap:1600px;
-  --c-a:#2a78d6; --c-req:#a8a7a2;
-  color-scheme:light;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#14161b; --fg:#e4e6ea; --muted:#b4b8c0; --faint:#9298a2;
-    --panel:#1d2027; --strip:#16263a; --rule:#33373f;
-    --navy:#1b2766; --on-navy:#ffffff; --on-navy-dim:rgba(255,255,255,.5);
-    --link:#5cb6ec; --link-strong:#86caf2; --brand:#f08a3c;
-    --cover-bg:#252b3a; --cover-ink:#dfe5ff; --cover-dot:rgba(223,229,255,.2);
-    --c-a:#3987e5; --c-req:#6f6e69;
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#14161b; --fg:#e4e6ea; --muted:#b4b8c0; --faint:#9298a2;
-  --panel:#1d2027; --strip:#16263a; --rule:#33373f;
-  --navy:#1b2766; --on-navy:#ffffff; --on-navy-dim:rgba(255,255,255,.5);
-  --link:#5cb6ec; --link-strong:#86caf2; --brand:#f08a3c;
-  --cover-bg:#252b3a; --cover-ink:#dfe5ff; --cover-dot:rgba(223,229,255,.2);
-  --c-a:#3987e5; --c-req:#6f6e69;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:17px;line-height:1.75;margin:0}
-a{color:var(--link);text-decoration:none}
-a:hover{text-decoration:underline}
-:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-h1,h2,h3{font-weight:400;text-wrap:balance;margin:0;line-height:1.25}
-.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:clamp(16px,6vw,150px)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-/* Utility header */
-.util{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:14px}
-.brand{display:flex;align-items:baseline;color:var(--fg);font-size:30px;font-weight:700;line-height:1}
-.brand:hover{text-decoration:none}
-.brand .dot{color:var(--brand)}
-.util nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 34px}
-.util nav a{color:var(--fg);font-size:16px;display:inline-flex;align-items:center;gap:8px}
-.util nav svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
-.util-right{display:flex;align-items:center;gap:16px 30px;flex-wrap:wrap}
-.theme-btn{font:inherit;font-size:16px;display:inline-flex;align-items:center;gap:8px;background:none;color:var(--fg);border:1px solid var(--rule);border-radius:2px;padding:4px 12px;cursor:pointer}
-.theme-btn:hover{border-color:var(--link);color:var(--link)}
-.theme-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
-.theme-btn .moon{display:inline}.theme-btn .sun{display:none}
-:root[data-theme="dark"] .theme-btn .moon{display:none}:root[data-theme="dark"] .theme-btn .sun{display:inline}
-
-/* Masthead */
-.mast{background:var(--navy);color:var(--on-navy);margin-top:42px}
-.mast .wrap{display:grid;grid-template-columns:188px minmax(0,1fr) auto;gap:16px 52px;align-items:center;min-height:256px}
-.cover{width:188px;aspect-ratio:4/5;max-width:100%;margin-top:-34px;align-self:start}
-.cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 20%}
-.mast h1{font-size:clamp(28px,3.2vw,40px);font-weight:400}
-.mast .sub{font-size:17px;font-weight:500;margin-top:10px}
-.mast .tag{font-size:14px;color:var(--on-navy-dim);margin-top:6px}
-.metrics{display:flex;flex-wrap:wrap;row-gap:14px;align-items:stretch}
-.metric{padding:0 32px;display:flex;flex-direction:column;justify-content:center}
-.metric+.metric{border-left:1px solid var(--on-navy-dim)}
-.metric .n{font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}
-.metric .l{font-size:15px;font-weight:500;margin-top:10px}
-
-/* Journal nav */
-.jnav{border-bottom:1px solid var(--rule)}
-.jnav .wrap{display:flex;align-items:stretch;flex-wrap:wrap}
-.menus{display:flex;flex-wrap:wrap;align-items:center;gap:0 46px;padding-block:14px;padding-right:32px;margin-right:auto}
-.dd{position:relative}
-.dd>button,.menus>a{font:inherit;font-size:17px;background:none;border:0;color:var(--fg);cursor:pointer;padding:6px 0;display:inline-flex;align-items:center;gap:10px}
-.dd>button svg{width:14px;height:14px;stroke:var(--link);fill:none;stroke-width:2;transition:transform .15s}
-.dd>button[aria-expanded="true"] svg{transform:rotate(180deg)}
-.dd ul{position:absolute;left:0;top:100%;z-index:5;background:var(--bg);border:1px solid var(--rule);list-style:none;margin:6px 0 0;padding:8px 0;min-width:240px}
-.dd ul a{display:block;padding:6px 18px;font-size:16px;color:var(--fg)}
-.dd ul a:hover,.dd ul a:focus{background:var(--panel);text-decoration:none;color:var(--link)}
-.search{display:flex;align-items:center;border-left:1px solid var(--rule);padding:12px 16px;gap:8px;flex:1 1 380px;max-width:520px}
-.search input{flex:1;min-width:0;border:0;background:transparent;color:var(--fg);font:inherit;font-size:17px;padding:8px 2px}
-.search input::placeholder{color:var(--muted)}
-.search button{width:48px;height:48px;border:0;background:var(--link);color:#fff;display:grid;place-items:center;cursor:pointer;border-radius:0}
-.search button svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2}
-.side-links{display:flex}
-.side-links a{display:flex;align-items:center;padding:12px 24px;border-left:1px solid var(--rule);color:var(--fg);font-size:17px}
-.side-links a:last-child{border-right:1px solid var(--rule)}
-.search-msg{font-size:14px;color:var(--muted);padding-block:6px}
-
-/* Info strip */
-.strip{background:var(--strip)}
-.strip .wrap{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 12px;padding-block:14px;font-size:17px;text-align:center}
-.badge{font-size:12px;border:1px solid var(--muted);border-radius:2px;padding:1px 8px;line-height:1.6}
-.strip a{text-decoration:underline;text-underline-offset:4px}
-
-/* Body */
-.body{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:40px 70px;padding-block:40px 10px}
-.panel{background:var(--panel);padding:34px 30px 30px}
-.panel h2,.glance h2,.sec h2{font-size:28px}
-.panel p{margin:20px 0 0;max-width:72ch}
-.kw{margin-top:18px;font-size:16px;color:var(--fg)}
-.kw em{font-style:normal}
-.panel .more{display:inline-block;margin-top:22px}
-.glance h3{font-size:20px;margin-top:26px}
-.glance p{margin:6px 0 0;font-size:16px}
-.glance .meta{font-size:14px;color:var(--muted)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding:0;list-style:none}
-.chips li{font-size:14px;border:1px solid var(--rule);border-radius:2px;padding:2px 10px;line-height:1.6;color:var(--fg)}
-.btn{display:inline-flex;align-items:center;gap:14px;border:2px solid var(--link);color:var(--link);padding:8px 16px;font-size:17px;margin-top:26px;background:none;font-family:inherit;cursor:pointer}
-.btn:hover{text-decoration:none;background:var(--strip)}
-.btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2}
-
-/* Listing sections */
-.sec{padding-block:44px 4px}
-.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:14px}
-.sec-head .meta{font-size:14px;color:var(--muted)}
-.list{list-style:none;margin:0;padding:0}
-.item{padding:22px 0;border-bottom:1px solid var(--rule)}
-.label{font-size:14px;color:var(--muted)}
-.item-title{display:block;font-size:18px;font-weight:500;line-height:1.45;margin-top:4px;max-width:110ch}
-.authors{font-size:15px;color:var(--muted);margin-top:4px}
-.pub-sub{font-size:20px;margin-top:26px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
-.cite{margin:4px 0 0;font-size:17px;line-height:1.65;max-width:120ch}
-.cite b{font-weight:700}
-.cite a{overflow-wrap:anywhere}
-.actions a{font-size:15px}
-.venue{font-size:15px;color:var(--muted)}
-.venue i{font-style:italic}
-.ph-text{color:var(--faint);font-style:normal;background:var(--panel);padding:0 4px;border-radius:2px}
-.actions{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:8px;font-size:15px}
-.actions button{font:inherit;background:none;border:0;padding:0;color:var(--link);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.actions button svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.2;transition:transform .15s}
-.actions button[aria-expanded="true"] svg{transform:rotate(180deg)}
-.actions .off{color:var(--faint)}
-.abstract{margin-top:10px;background:var(--panel);padding:12px 16px;font-size:15px;color:var(--muted)}
-.item ul.pts{margin:8px 0 0;padding-left:20px;font-size:16px}
-.item ul.pts li{margin-top:2px}
-.dates{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
-
-.figures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:16px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.fig{padding:14px 18px}
-.fig+.fig{border-left:1px solid var(--rule)}
-.fig .n{font-size:28px;color:var(--navy);line-height:1.2;font-variant-numeric:tabular-nums}
-:root[data-theme="dark"] .fig .n{color:var(--link-strong)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .fig .n{color:var(--link-strong)}}
-.fig .l{font-size:14px;color:var(--muted)}
-
-.twocol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 70px}
-.tbl-wrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:16px}
-th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--rule)}
-th{font-weight:500;width:190px;white-space:nowrap}
-
-.contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:20px;border-top:1px solid var(--rule)}
-.contact div{padding:16px 18px 16px 0}
-.contact .k{font-size:14px;color:var(--muted)}
-.contact .v{font-size:17px;word-break:break-word;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.copy{font:inherit;font-size:13px;border:1px solid var(--rule);background:none;color:var(--link);padding:0 8px;border-radius:2px;cursor:pointer}
-
-footer{background:var(--panel);margin-top:60px;font-size:14px;color:var(--muted)}
-footer .wrap{padding-block:36px}
-.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-.fcols h3{font-size:14px;font-weight:600;color:var(--fg);text-transform:uppercase;letter-spacing:.8px}
-.fcols ul{list-style:none;margin:10px 0 0;padding:0;line-height:2}
-.fcols a{color:var(--muted)}
-.fcols a:hover{color:var(--link)}
-.fbase{border-top:1px solid var(--rule);margin-top:28px;padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-mark{background:#ffe9a8;color:#2e2e2e;padding:0 2px}
-
-@media (max-width:1100px){
-  .mast .wrap{grid-template-columns:150px minmax(0,1fr)}
-  .cover{width:150px}
-  .metrics{grid-column:1/-1;padding-bottom:24px}
-  .metric:first-child{padding-left:0}
-  .search{order:3;max-width:none;border-left:0;border-top:1px solid var(--rule);flex-basis:100%;padding-inline:0}
-  .side-links{margin-left:auto}
-}
-@media (max-width:820px){
-  .figures{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .fig:nth-child(3){border-left:0}
-  .fig:nth-child(n+3){border-top:1px solid var(--rule)}
-  .body,.twocol{grid-template-columns:minmax(0,1fr)}
-  .fcols{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .contact{grid-template-columns:minmax(0,1fr)}
-}
-@media (max-width:640px){
-  .mast{margin-top:20px}
-  .mast .wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-block:0 8px}
-  .cover{width:150px;margin-top:-20px}
-  .metrics{flex-wrap:nowrap}
-  .metric{padding:0 12px}
-  .metric:first-child{padding-left:0}
-  .metric .l{font-size:14px}
-  .menus{gap:0 26px}
-  .side-links{width:100%;margin-left:0}
-  .side-links a{flex:1;justify-content:center;padding-inline:8px}
-  .side-links a:first-child{border-left:0}
-  .side-links a:last-child{border-right:0}
-  .figures{grid-template-columns:minmax(0,1fr)}
-  .fig+.fig{border-left:0;border-top:1px solid var(--rule)}
-  th{white-space:normal;width:120px}
-  .panel{padding:24px 18px}
-  .util nav ul{gap:4px 20px}
-}
-
-/* Company profile presentation */
-.deck{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0;margin-top:28px;border:1px solid var(--rule)}
-.deck-info{padding:28px 28px 24px;background:var(--panel);display:flex;flex-direction:column;gap:12px}
-.deck-info h3{font-size:22px}
-.deck-info p{margin:0;font-size:16px;color:var(--muted)}
-.deck-info ul{margin:0;padding-left:18px;font-size:16px}
-.deck-info .meta{font-size:14px;color:var(--muted)}
-.deck-stage{position:relative;background:#2b2f36;display:flex;flex-direction:column;align-items:center;padding:28px 64px 18px;min-width:0}
-.deck-view{position:relative;width:100%;max-width:520px;aspect-ratio:1000/1414}
-.deck-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s ease;box-shadow:0 6px 24px rgba(0,0,0,.35);user-select:none;-webkit-user-drag:none;pointer-events:none}
-.deck-view img.on{opacity:1}
-@media (prefers-reduced-motion:reduce){.deck-view img{transition:none}}
-.deck-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center;cursor:pointer}
-.deck-nav:hover{background:rgba(0,0,0,.6)}
-.deck-nav:disabled{opacity:.3;cursor:default}
-.deck-nav svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.2}
-.deck-prev{left:12px}.deck-next{right:12px}
-.deck-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;max-width:520px;margin-top:14px;color:#d6d9df;font-size:14px}
-.deck-thumbs{display:flex;gap:10px}
-.deck-thumbs button{width:44px;height:62px;padding:0;border:2px solid transparent;background:none;cursor:pointer;opacity:.6}
-.deck-thumbs button[aria-current="true"]{border-color:#e9711c;opacity:1}
-.deck-thumbs img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-@media (max-width:900px){.deck{grid-template-columns:minmax(0,1fr)}.deck-stage{padding:20px 52px 14px}}
-@media (max-width:480px){.deck-stage{padding:16px 44px 12px}.deck-nav{width:36px;height:36px}.deck-prev{left:4px}.deck-next{right:4px}}
-
-/* Technical showcase deck (HTML slides) */
-.tdeck{margin-top:28px;border:1px solid var(--rule)}
-.tdeck-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:18px 24px;background:var(--panel);border-bottom:1px solid var(--rule)}
-.tdeck-head h3{font-size:22px}
-.tdeck-head .meta{font-size:14px;color:var(--muted)}
-.tstage{background:#2b2f36;padding:26px 64px 18px;position:relative}
-.tslides{display:grid;max-width:980px;margin:0 auto}
-.tslide{grid-area:1/1;background:#ffffff;color:#2e2e2e;opacity:0;visibility:hidden;transition:opacity .35s ease;box-shadow:0 6px 24px rgba(0,0,0,.35);display:flex;flex-direction:column}
-.tslide.on{opacity:1;visibility:visible}
-@media (prefers-reduced-motion:reduce){.tslide{transition:none}}
-.tslide .sh{background:#1f2d7b;color:#fff;padding:14px 26px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.tslide .sh h4{margin:0;font-size:22px;font-weight:400}
-.tslide .sh span{font-size:13px;opacity:.75;white-space:nowrap}
-.tslide .sb{padding:20px 26px 24px;font-size:16px;line-height:1.6;display:grid;gap:18px}
-.tslide .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
-.tslide h5{margin:0 0 4px;font-size:17px;color:#1f2d7b;font-weight:700}
-.tslide p{margin:0}
-.tslide ul{margin:0;padding-left:18px}
-.tslide li{margin-top:3px}
-.tslide .tw{overflow-x:auto}
-.tslide table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
-.tslide th,.tslide td{border-bottom:1px solid #dcdcdc;padding:6px 10px 6px 0;text-align:left;width:auto;white-space:nowrap;font-weight:400}
-.tslide thead th{font-weight:700;color:#1f2d7b;border-bottom:2px solid #1f2d7b}
-.tslide .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #dcdcdc;border-bottom:1px solid #dcdcdc}
-.tslide .kpi{padding:10px 12px}
-.tslide .kpi+.kpi{border-left:1px solid #dcdcdc}
-.tslide .kpi b{display:block;font-size:24px;font-weight:400;color:#1f2d7b}
-.tslide .kpi span{font-size:13px;color:#505050}
-.tslide .layers{counter-reset:l;list-style:none;padding:0}
-.tslide .layers li{counter-increment:l;padding-left:26px;position:relative}
-.tslide .layers li::before{content:counter(l);position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:#e8edf7;color:#1f2d7b;font-size:12px;display:grid;place-items:center}
-.tslide .note{font-size:13px;color:#505050}
-.tbar{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:980px;margin:14px auto 0;color:#d6d9df;font-size:14px;flex-wrap:wrap}
-.tdots{display:flex;gap:8px;flex-wrap:wrap}
-.tdots button{font:inherit;font-size:13px;color:#d6d9df;background:none;border:1px solid rgba(255,255,255,.3);border-radius:2px;padding:2px 10px;cursor:pointer}
-.tdots button[aria-current="true"]{border-color:#e9711c;color:#fff;background:rgba(233,113,28,.18)}
-.tstage .deck-prev{left:12px}.tstage .deck-next{right:12px}
-@media (max-width:760px){.tstage{padding:18px 46px 14px}.tslide .two{grid-template-columns:minmax(0,1fr)}.tslide .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.tslide .kpi:nth-child(3){border-left:0}.tslide .kpi:nth-child(n+3){border-top:1px solid #dcdcdc}}
-@media (max-width:480px){.tstage{padding:14px 40px 12px}.tslide .sb{padding:16px}.tslide .sh{padding:12px 16px}.tslide .sh span{display:none}}
-
-.tlegend{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:15px}
-.tlegend .ticon{width:34px;height:34px}
-.tlegend span{margin-right:14px}
-.ticon{fill:#1f2d7b;stroke:#fff;stroke-width:1.5}
-.hgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.hcard{border:1px solid #dcdcdc;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.hhead{display:flex;justify-content:space-between;align-items:baseline}
-.hhead b{font-size:20px;font-weight:400;color:#1f2d7b}
-.hhead span{font-size:13px;color:#505050}
-.hfig{display:flex;align-items:flex-end;justify-content:space-around;gap:6px;background:#f4f6fa;padding:8px 4px}
-.hfig .ticon{width:44px;height:44px}
-.tfp{width:72px;height:auto}
-.tfp rect{fill:#e8edf7;stroke:#1f2d7b;stroke-width:1.2}
-.tfp text{font-size:9px;fill:#505050;font-family:"Times New Roman",serif}
-.hcard dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 6px;margin:0;font-size:13.5px}
-.hcard dt{color:#505050}
-.hcard dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.hcard p{font-size:13.5px;color:#505050}
-@media (max-width:900px){.hgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:560px){.hgrid{grid-template-columns:minmax(0,1fr)}.hfig{justify-content:center;gap:30px}}
-
-/* Technical note (paper style) */
-.tnote{margin-top:28px;border:1px solid var(--rule);background:var(--bg)}
-.tn-head{padding:24px 28px 18px;border-bottom:1px solid var(--rule)}
-.tn-head h3{font-size:24px;margin-top:6px;line-height:1.3;max-width:70ch}
-.tn-head .authors{margin-top:8px}
-.tn-meta{font-size:14px;color:var(--muted);margin-top:4px;font-style:italic}
-.tn-abs{background:var(--panel);padding:20px 28px 22px}
-.tn-abs h4,.tn-text h4{font-size:19px;font-weight:700;margin:0 0 6px}
-.tn-abs p{margin:0;max-width:110ch;text-align:justify}
-.tn-abs .kw{margin-top:10px;font-size:15px;color:var(--muted)}
-.tn-toggle{margin-top:16px}
-.tn-toggle svg{transition:transform .15s}
-.tn-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
-.tn-body{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 36px;padding:24px 28px 28px}
-.tn-body[hidden]{display:none}
-.tn-toc{font-size:15px;position:sticky;top:12px;align-self:start}
-.tn-toc ol{margin:8px 0 0;padding-left:20px;line-height:1.9}
-.tn-toc a{color:var(--fg)}
-.tn-toc a:hover{color:var(--link)}
-.tn-text{min-width:0}
-.tn-text h4{margin-top:22px;scroll-margin-top:16px}
-.tn-text h4:first-child{margin-top:0}
-.tn-text p{margin:6px 0 0;text-align:justify}
-.tn-text ul{margin:6px 0 0;padding-left:20px}
-.tn-text li{margin-top:4px}
-.tn-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px}
-.tn-note{font-size:14px;color:var(--muted)}
-.tnote .tw{overflow-x:auto;margin-top:10px}
-.tnote table{font-size:15px;font-variant-numeric:tabular-nums}
-.tnote caption{caption-side:top;text-align:left;font-size:15px;padding-bottom:6px;color:var(--fg)}
-.tnote th,.tnote td{padding:7px 12px 7px 0;width:auto;white-space:normal}
-.tnote thead th{border-bottom:2px solid var(--fg);font-weight:700}
-.tnote tbody td:first-child{white-space:nowrap}
-.tnote figure{margin:14px 0 4px}
-.nfig{width:100%;height:auto;max-height:220px;background:var(--panel);padding:10px}
-.nfig text{font-size:11px;fill:var(--fg);font-family:"Times New Roman",serif}
-.nfig .f-s{font-size:9.5px;fill:var(--muted)}
-.nfig .f-roof{fill:var(--link)}
-.nfig .f-wall{fill:var(--cover-bg);stroke:var(--link);stroke-width:1.2}
-.nfig .f-fp{fill:var(--cover-bg);stroke:var(--link);stroke-width:1.2}
-.nfig .f-gl{stroke:var(--muted);stroke-width:1}
-figcaption{font-size:14px;color:var(--muted);margin-top:6px}
-@media (max-width:900px){.tn-body{grid-template-columns:minmax(0,1fr)}.tn-toc{position:static;margin-bottom:16px}.tn-two{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:480px){.tn-head,.tn-abs,.tn-body{padding-left:16px;padding-right:16px}}
-
-
-/* Figure 2 chart */
-.tn-chart{max-width:640px;margin:18px 0 6px}
-.chart{width:100%;height:auto;display:block}
-.chart text{font-family:"Times New Roman",serif}
-.c-grid{stroke:var(--rule);stroke-width:1}
-.c-ax{font-size:12px;fill:var(--muted)}
-.c-val{font-size:12px;fill:var(--fg)}
-.c-a{fill:var(--c-a)}
-.c-req{fill:var(--c-req)}
-.c-hitbox{fill:transparent}
-.c-hit:hover .c-a,.c-hit:hover .c-req{opacity:.8}
-.c-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin:0 0 6px}
-.c-legend .sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
-.c-legend .sw.c-a{background:var(--c-a)}.c-legend .sw.c-req{background:var(--c-req)}
-.c-tip{position:fixed;z-index:20;pointer-events:none;background:var(--bg);color:var(--fg);border:1px solid var(--rule);box-shadow:0 4px 14px rgba(0,0,0,.15);padding:6px 10px;font-size:14px;white-space:pre-line;max-width:260px}
-.c-tip[hidden]{display:none}
-
-/* social icons (monochrome, official marks) */
-.soc{list-style:none;margin:0;padding:0;display:flex;gap:14px;align-items:center}
-.soc a{display:inline-grid;place-items:center;color:var(--fg)}
-.soc a:hover{color:var(--link);text-decoration:none}
-.bi{width:20px;height:20px;fill:currentColor;display:block}
-.util nav .bi{fill:currentColor;stroke:none}
-.soc-hero{gap:18px}
-.soc-hero a{color:var(--on-navy);opacity:.85}
-.soc-hero a:hover{color:var(--on-navy);opacity:1}
-.soc-hero .bi{width:22px;height:22px}
-.soc-foot a{color:var(--muted)}
-.soc-foot .bi{width:18px;height:18px}
-.profiles{margin-top:8px;border-top:1px solid var(--rule);padding-top:14px}
-.profiles .k{font-size:14px;color:var(--muted)}
-.profiles ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.profiles a{display:flex;gap:12px;align-items:center;color:var(--fg);padding:10px 12px;border:1px solid var(--rule);border-radius:2px;min-width:0}
-.profiles a:hover{border-color:var(--link);text-decoration:none}
-.profiles a:hover b{color:var(--link)}
-.profiles .bi{width:26px;height:26px;flex:none}
-.profiles span{min-width:0;font-size:14px;color:var(--muted);overflow-wrap:anywhere;line-height:1.4}
-.profiles b{font-weight:600;color:var(--fg);font-size:16px}
-@media (min-width:1100px){.profiles ul{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media (max-width:900px){.profiles ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:520px){.profiles ul{grid-template-columns:minmax(0,1fr)}}
-
-/* hero contact button */
-.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;margin-top:16px}
-.cta{display:inline-flex;align-items:center;gap:9px;background:var(--brand);color:#fff;font-size:16px;font-weight:700;padding:7px 18px;border-radius:2px;border:2px solid var(--brand)}
-.cta:hover{background:transparent;color:#fff;text-decoration:none;border-color:#fff}
-.cta svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
-.hero-actions .soc-hero{margin-top:0}
-
-/* heat-loss block */
-.cutaway svg{display:block;width:100%;height:auto}
-.cw-ln{fill:none;stroke:var(--fg);stroke-width:2.2}
-.cw-ah{fill:var(--fg)}
-.cw-n{font-size:17px;fill:var(--fg);font-family:"Times New Roman",serif}
-.cw-v{font-size:17px;font-weight:700;fill:#d0202b;font-family:"Times New Roman",serif}
-:root[data-theme="dark"] .cw-v{fill:#ff6b72}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cw-v{fill:#ff6b72}}
-.geo-stack{display:grid;gap:18px;margin-top:22px}
-.geo{border-top:1px solid var(--rule);margin-top:28px;padding-top:24px}
-.geo-title{font-size:22px;margin-top:4px}
-.geo-h{font-size:20px;font-weight:700;margin:28px 0 12px}
-.geo-split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
-.geo-split-b{margin-top:22px}
-.factors{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.factors li{border:1px solid var(--rule);border-left:3px solid var(--navy);padding:10px 12px;background:var(--panel)}
-:root[data-theme="dark"] .factors li{border-left-color:var(--link)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .factors li{border-left-color:var(--link)}}
-.factors b{display:block;font-size:16px}
-.factors span{display:block;font-size:14px;color:var(--muted);line-height:1.45;margin-top:2px}
-.geo-fig{margin:0}
-.geo-fig img{display:block;width:100%;height:auto;border:1px solid var(--rule);background:#fff}
-.geo-fig figcaption,.scan2model figcaption,.inputs figcaption{font-size:14px;color:var(--muted);margin-top:6px}
-.svc{margin:0;display:grid;gap:2px}
-.svc dt{font-weight:700;font-size:16px;margin-top:8px}
-.svc dt:first-child{margin-top:0}
-.svc dd{margin:0;font-size:15px;color:var(--muted)}
-.inputs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.inputs figure{margin:0}
-.inputs img{display:block;width:100%;aspect-ratio:500/427;object-fit:cover;border:1px solid var(--rule);background:#fff}
-.inputs figcaption{text-align:center;font-weight:600;color:var(--fg)}
-.scan2model{margin:16px 0 0}
-.s2m{display:grid;grid-template-columns:minmax(0,1.15fr) auto minmax(0,1fr);gap:14px;align-items:center}
-.s2m img{display:block;width:100%;height:auto;border:1px solid var(--rule)}
-.s2m .arr{font-size:30px;color:var(--brand)}
-.geo-figs{grid-template-columns:repeat(4,minmax(0,1fr))}
-.gview{max-width:760px;aspect-ratio:16/10;background:#f0f0f0}
-.gview img{object-fit:contain;box-shadow:none}
-.gbar{max-width:760px}
-.gthumbs{flex-wrap:wrap;justify-content:flex-end}
-.gthumbs button{width:54px;height:36px}
-.gdeck{margin-top:28px}
-.gdeck .deck-stage{padding-inline:60px}
-@media (max-width:900px){.geo-split{grid-template-columns:minmax(0,1fr)}.inputs{grid-template-columns:repeat(2,minmax(0,1fr))}.geo-figs{grid-template-columns:repeat(2,minmax(0,1fr))}.geo-figs .fig:nth-child(3){border-left:0}.geo-figs .fig:nth-child(n+3){border-top:1px solid var(--rule)}}
-@media (max-width:560px){.factors{grid-template-columns:minmax(0,1fr)}.s2m{grid-template-columns:minmax(0,1fr)}.s2m .arr{transform:rotate(90deg);justify-self:center}.gdeck .deck-stage{padding-inline:44px}.gthumbs button{width:40px;height:28px}}
-
-/* simplified header */
-.topnav{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 30px;align-items:center}
-.topnav a{color:var(--fg);font-size:17px}
-.topnav a:hover{color:var(--link);text-decoration:none}
-.topnav .dl{border:1px solid var(--link);color:var(--link);padding:5px 12px;border-radius:2px}
-.panel p+p{margin-top:12px}
-/* research statement */
-.rstate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:20px;border-top:1px solid var(--rule)}
-.rstate>div{padding:18px 22px 4px 0}
-.rstate>div+div{padding-left:22px;border-left:1px solid var(--rule)}
-.rs-k{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
-.rstate p{margin:6px 0 0;font-size:18px;line-height:1.65}
-@media (max-width:820px){.rstate{grid-template-columns:minmax(0,1fr)}.rstate>div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}}
-.atabs{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
-.atabs button{white-space:nowrap}
-/* journal-style article tabs */
-.agrid[hidden]{display:none}
-.atabs{display:flex;flex-wrap:wrap;gap:0 8px;border-bottom:1px solid var(--fg);margin-top:20px}
-.atabs button{font:inherit;font-size:20px;background:none;border:0;border-bottom:4px solid transparent;color:var(--fg);padding:10px 18px 8px;cursor:pointer;margin-bottom:-1px}
-.atabs button[aria-selected="true"]{border-bottom-color:var(--fg)}
-.atabs button:hover{color:var(--link)}
-.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px 40px;padding-top:30px}
-.acard{display:flex;flex-direction:column;gap:6px;min-width:0}
-.akind{font-size:15px;color:var(--fg);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.akind .dot{width:9px;height:9px;border-radius:50%;background:#3ba55c;display:inline-block}
-.akind .oa{font-style:italic}
-.acard h3{font-size:21px;line-height:1.45;font-weight:400}
-.acard h3 a{color:var(--fg)}
-.acard h3 a:hover{color:var(--link);text-decoration:underline}
-.aauth{font-size:16px;color:var(--fg)}
-.adate{font-size:16px;color:var(--fg)}
-.alink{display:flex;align-items:center;gap:18px;margin-top:6px;font-size:17px}
-.alink a{display:inline-flex;align-items:center;gap:6px}
-.alink .citebtn{font:inherit;font-size:15px;background:none;border:0;color:var(--link);cursor:pointer;padding:0}
-.pdfi{width:20px;height:20px}
-
-@media (max-width:600px){.agrid{grid-template-columns:minmax(0,1fr);gap:30px}.atabs button{font-size:17px;padding:8px 10px}}
-.atabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-.atabs::-webkit-scrollbar{display:none}
-
-/* ===== v27 consistency pass ===== */
-.hero-actions{margin-top:16px}
-.notes{display:grid;gap:28px;margin-top:24px}
-.notes .tnote{margin-top:0}
-.tnote .tn-head h3,.tn-abs p,.panel p,.item-title,.cite,.geo-lead,.statement{max-width:none}
-.tn-text .factors{margin-top:12px}
-.tn-text .geo-split{margin-top:14px}
-.tn-text .geo-fig{margin-top:12px}
-.tn-text .svc{margin-top:8px}
-.tn-text .gdeck{margin-top:12px}
-.tn-body{grid-template-columns:220px minmax(0,1fr)}
-.sec{padding-block:48px 0}
-.sec-head h2{font-size:28px}
-.item{padding-top:20px}
-#experience .item{border-bottom:0}
-footer{margin-top:56px}
-footer .wrap{padding-block:22px}
-footer .fbase{margin-top:0;padding-top:0;border-top:0;align-items:center}
-.tn-text .gdeck{grid-template-columns:minmax(0,1fr)}
-.tn-text .gdeck .deck-info{padding:16px 20px;gap:4px}
-.tn-text .gdeck .deck-info p{text-align:left}
-.tn-text .gdeck .deck-info h3{font-size:20px}
-.body{align-items:start}
-@media (max-width:900px){.tn-body{grid-template-columns:minmax(0,1fr)}}
-.rs-lead{font-size:20px;line-height:1.6;margin:18px 0 0}
-.panel p.kw2{margin-top:16px;padding-top:12px;border-top:1px solid var(--rule)}
-.kw2 span{display:block;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
-.rstate b{font-weight:700}
-.panel p{margin:14px 0 0}
-
-/* project case study + BIM viewer */
-.case{margin:26px 0 0;padding-top:22px;border-top:1px solid var(--rule)}
-.case-t{font-size:24px;margin-top:4px}
-.case-lead{margin:10px 0 0;font-size:17px;line-height:1.7}
-.case-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:16px 0 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.case-meta>div{padding:10px 16px 10px 0}
-.case-meta>div+div{padding-left:16px;border-left:1px solid var(--rule)}
-.case-meta dt,.case-list dt{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
-.case-meta dd{margin:2px 0 0;font-size:15px;line-height:1.5}
-.case-sec h4,.bv-h{font-size:19px;font-weight:700;margin:22px 0 8px}
-.case-sec p{margin:0;line-height:1.7}
-.case-flow{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 0;counter-reset:s;font-size:15px}
-.case-flow li{counter-increment:s;display:flex;align-items:center}
-.case-flow li::before{content:counter(s);display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--strip);color:var(--fg);font-size:12px;margin-right:6px}
-.case-flow li+li::after{content:none}
-.case-flow li:not(:last-child)::after{content:"→";color:var(--muted);margin:0 10px}
-.case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
-.case-list{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px 16px;margin:0}
-.case-list dt{padding-top:3px}
-.case-list dd{margin:0;line-height:1.6}
-@media (max-width:820px){.case-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.case-meta>div:nth-child(3){border-left:0;padding-left:0}.case-meta>div:nth-child(n+3){border-top:1px solid var(--rule)}.case-grid{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:520px){.case-meta{grid-template-columns:minmax(0,1fr)}.case-meta>div+div{border-left:0;padding-left:0;border-top:1px solid var(--rule)}.case-list{grid-template-columns:minmax(0,1fr);gap:0}.case-list dd{margin-bottom:10px}}
-
-:root{--bv-bg:#eef2f6;--bv-line:#b9c3ce;--bv-sel:#ffcf33}
-:root[data-theme="dark"]{--bv-bg:#232a33;--bv-line:#46505c}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bv-bg:#232a33;--bv-line:#46505c}}
-.bv{border:1px solid var(--bv-line);background:var(--bg);display:flex;flex-direction:column}
-.bv-bar{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--bv-line);flex-wrap:wrap}
-.bv-sp{flex:1}
-.bv-b{font:inherit;font-size:14px;display:inline-flex;align-items:center;gap:6px;background:var(--bg);color:var(--fg);border:1px solid var(--rule);border-radius:2px;padding:3px 10px;cursor:pointer;line-height:1.5}
-.bv-b:hover{border-color:var(--link);color:var(--link)}
-.bv-b svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.bv-b[hidden]{display:none}
-.bv-stage{position:relative;background:var(--bv-bg);height:clamp(380px,52vw,600px);overflow:hidden;border-bottom:1px solid var(--bv-line)}
-.bv-stage canvas{display:block;width:100%;height:100%;touch-action:none}
-.bv-load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:14px;color:var(--muted);background:var(--bv-bg) url(model-poster.webp) center/contain no-repeat}
-.bv-load[hidden]{display:none}
-.bv-load span{background:var(--bv-bg);padding:2px 8px}
-.bv-load b{display:block;width:140px;height:3px;background:var(--rule)}
-.bv-load i{display:block;height:100%;width:0;background:var(--link);transition:width .2s}
-.bv-leg{list-style:none;margin:0;padding:10px 12px;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}
-.bv-leg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.15)}
-.bv-hint{font-size:14px;color:var(--muted);margin:8px 0 0}
-.bv:fullscreen{width:100vw;height:100vh;border:0}
-.bv:fullscreen .bv-stage{height:auto;flex:1}
-@media (max-width:700px){.bv-stage{height:clamp(360px,110vw,520px)}.bv-leg{gap:2px 14px;font-size:13px}}
-
-/* model + video pair */
-.bv-pair{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:stretch}
-.bv-pair .bv-bar{min-height:44px;box-sizing:border-box}
-.bv-pair .bv-stage{height:clamp(340px,34vw,520px)}
-.bvv{margin:0;border:1px solid var(--bv-line);background:var(--bg);display:flex;flex-direction:column;min-width:0}
-.bvv-t{font-size:14px;color:var(--muted);padding:0 4px}
-.bvv-stage{position:relative;flex:1;min-height:220px;background:var(--bv-bg);border-bottom:1px solid var(--bv-line);overflow:hidden}
-.bvv-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:var(--bv-bg)}
-.bvv-cap{font-size:14px;color:var(--muted);padding:10px 12px;margin:0}
-@media (max-width:900px){.bv-pair{grid-template-columns:minmax(0,1fr)}.bvv-stage{flex:none;aspect-ratio:16/9;min-height:0}}
-/* get in touch form */
-.gform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin-top:20px;max-width:900px}
-.gform .full{grid-column:1/-1}
-.gform label{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
-.gform input,.gform textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--rule);border-radius:2px;padding:8px 10px}
-.gform textarea{min-height:150px;resize:vertical}
-.gform input:focus,.gform textarea:focus{outline:2px solid var(--link);outline-offset:0;border-color:var(--link)}
-.gform [aria-invalid="true"]{border-color:#c4262e}
-.gform .err{font-size:13px;color:#c4262e;min-height:1em;margin-top:3px}
-.gform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.gform .btn{margin-top:4px}
-.gform .btn[disabled]{opacity:.6;cursor:wait}
-.gform-status{grid-column:1/-1;margin:0;font-size:15px}
-.gform-status.ok{color:#2f7d46}
-.gform-status.bad{color:#c4262e}
-@media (max-width:640px){.gform{grid-template-columns:minmax(0,1fr)}}
-/* visitor counter */
-.vcount{text-align:center;font-size:13px;color:var(--muted);padding:0 0 18px}
-.vcount[hidden]{display:none}
-
-/* Section heading bars: navy background (Research statement onwards) */
-.sec-head{background:var(--navy);color:var(--on-navy);border-bottom:0;padding:14px 20px;align-items:center}
-.sec-head h2{color:var(--on-navy)}
-.sec-head .meta,.sec-head a.meta,.sec-head a.meta:visited{color:rgba(255,255,255,.85)}
-.sec-head a.meta:hover{color:#ffffff;text-decoration:underline}
-@media (max-width:600px){.sec-head{padding:12px 16px}}
-#get-in-touch{scroll-margin-top:12px}
-.collab-cta{margin-top:28px;background:var(--strip);border-left:4px solid var(--navy);padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap}
-.collab-cta p{margin:0;font-size:17px;flex:1 1 420px;max-width:none}
-.collab-cta .btn{margin-top:0;flex:none}
-@media (max-width:600px){.collab-cta{padding:18px 16px}.collab-cta p{flex-basis:100%}}
-/* Simple fade-in of sections on scroll */
-.fx .sec{opacity:0;transition:opacity .7s ease}
-.fx .sec.in{opacity:1}
-@media (prefers-reduced-motion:reduce){.fx .sec{opacity:1;transition:none}}
-@media print{.fx .sec{opacity:1}}
-</style>
-</head><body>
-<script>(function(){if(!("IntersectionObserver" in window))return;var d=document.documentElement;d.classList.add("fx");document.addEventListener("DOMContentLoaded",function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{rootMargin:"0px 0px -8% 0px",threshold:0});document.querySelectorAll(".sec").forEach(function(el){io.observe(el);});setTimeout(function(){document.querySelectorAll(".sec:not(.in)").forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.add("in");});},1500);});})();</script>
-<header class="wrap util">
-  <a class="brand" href="#top" aria-label="Alinda.B — home">Alinda<span class="dot">.B</span></a>
-  <div class="util-right">
-  <nav aria-label="Site"><ul class="topnav">
-    <li><a href="#about">About</a></li><li><a href="#publications">Publications</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li>
-  </ul></nav>
-  <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false">
-    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
-    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-    <span id="themeLbl">Dark mode</span>
-  </button>
-  </div>
-</header>
-
-<main id="top">
-<section class="mast" aria-labelledby="name">
-  <div class="wrap">
-    <div class="cover"><img src="data:image/jpeg;base64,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" alt="Portrait of Alinda Bhattacharjee in a navy suit and tie" width="420" height="524"></div>
-    <div>
-      <h1 id="name">Alinda Bhattacharjee</h1>
-      <div class="sub">BIM Engineer &amp; Prefabrication Automation Specialist at HawarIT</div>
-      <div class="tag">BIM · Construction Automation · UAV, LiDAR &amp; Photogrammetry · Digital&nbsp;Twin · Prefabrication and Off-site&nbsp;Construction · Dhaka, Bangladesh</div>
-      <div class="hero-actions">
-        <ul class="soc soc-hero"><li><a href="#get-in-touch" aria-label="Send a message" title="Send a message"><svg viewBox="0 0 24 24" aria-hidden="true" class="bi"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5zm2.2.5 7.8 6.1L19.8 6zM20 7.9l-8 6.2-8-6.2V18h16z"/></svg></a></li><li><a href="https://www.linkedin.com/in/alinda025" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" class="bi"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li><li><a href="https://scholar.google.com/citations?user=PA7FRkMAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true" class="bi"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></a></li><li><a href="https://orcid.org/0009-0008-6261-5939" target="_blank" rel="noopener" aria-label="ORCID" title="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true" class="bi"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg></a></li><li><a href="https://x.com/AlindaBhattach2" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" class="bi"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></li><li><a href="https://www.youtube.com/@BIM_Mentor_AEC" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" class="bi"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li></ul>
-      </div>
-    </div>
-    <div class="metrics">
-      <div class="metric"><span class="n">B.Sc.</span><span class="l">BECM, KUET</span></div>
-      <div class="metric"><span class="n">2025–</span><span class="l">BIM Engineer</span></div>
-      <div class="metric"><span class="n">3</span><span class="l">Peer-reviewed papers</span></div>
-    </div>
-  </div>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="#about">Alinda.B</a>
+<nav class="nav" id="nav" aria-label="Site"><a href="#about">About</a><a href="#publications">Publications</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<button class="theme-btn" type="button">Light mode</button>
+</div></header>
+<main id="main" class="wrap">
+<section class="hero" id="about" aria-labelledby="name">
+<img src="profile.jpg" alt="Portrait of Alinda Bhattacharjee" width="190" height="236">
+<div>
+<h1 id="name">Alinda Bhattacharjee</h1>
+<div class="role">BIM System Engineer II at HawarIT · B.Sc. in Building Engineering and Construction Management, KUET</div>
+<p>I am an engineer who enjoys solving problems and doing research, working where off-site construction meets digital engineering. Every construction project is held together by three constraints: time, cost and scope. My aim is to control and optimise them by making the information behind a building more reliable, from the first calculation to the parts that arrive on site.</p>
+<p>In practice, I design heating, ventilation and plumbing systems for Dutch homes and commercial buildings, where sustainability and net-zero goals shape most decisions. I start with the calculations: heat loss, water flow and ventilation balance, following NEN and ISSO standards. Then I design the systems on the structural model, split them into prefabricated assemblies, and prepare a bill of materials for ordering. I use Dynamo, my own pyRevit add-in and IFC models to automate the repetitive parts.</p>
+<p class="seek"><i></i>Seeking funded MS / PhD research positions</p>
+<div class="cta"><a class="btn-primary" href="#projects">View my projects <span aria-hidden="true">→</span></a><a class="btn-ghost" href="#publications">Publications</a></div>
+<div class="icons"><a href="mailto:alinda.bhattacharjee.aec@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:#EA4335"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>Email</a><a href="https://scholar.google.com/citations?user=PA7FRkMAAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:#4285F4"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>Google Scholar</a><a href="https://orcid.org/0009-0008-6261-5939" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:#A6CE39"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg>ORCID</a><a href="https://www.linkedin.com/in/alinda025" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:#0A66C2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a><a href="https://x.com/AlindaBhattach2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>X</a><a href="https://www.youtube.com/@BIM_Mentor_AEC" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a></div>
+</div>
 </section>
-
-
-
-
-
-<div class="wrap body" id="about">
-  <section class="panel" aria-labelledby="about-h">
-    <h2 id="about-h">About me</h2>
-    <p>Alinda Bhattacharjee is a BIM Engineer and construction technology researcher. At HawarIT, he works on Revit-based HVAC/MEP design and prefabrication for Dutch residential and commercial projects (NEN/ISSO), and automates BIM workflows using Dynamo.</p>
-    <p>His research experience covers UAV photogrammetry, point-cloud processing, BIM-based progress monitoring and AI-driven construction applications. He is interested in LLMs, digital twins and DfMA to develop intelligent and automated construction workflows.</p>
-    <a class="more" href="#experience">View experience</a>
-  </section>
-
-  <aside class="glance" aria-labelledby="glance-h">
-    <h2 id="glance-h">At a glance</h2>
-    <h3>Current position</h3>
-    <p>BIM Engineer &amp; Prefabrication Automation Specialist, HawarIT</p>
-    <p class="meta">January 2025 – Present</p>
-    <h3>Education</h3>
-    <p>B.Sc. in Building Engineering and Construction Management, Khulna University of Engineering &amp; Technology (KUET)</p>
-    <p class="meta">January 2019 – April 2024</p>
-    <h3 id="interests">Interests</h3>
-    <ul class="chips">
-      <li>BIM Automation</li><li>Construction Progress Monitoring</li><li>UAV, LiDAR &amp; Photogrammetry</li><li>Point Clouds</li><li>Computer Vision</li><li>Digital Twins</li><li>Prefabrication &amp; DfMA</li><li>Machine Learning in AEC</li>
-    </ul>
-    <a class="btn" href="https://scholar.google.com/citations?user=PA7FRkMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
-  </aside>
+<div class="facts">
+<div><b>300+</b><span>heat-loss calculations</span></div>
+<div><b>7+</b><span>multistorey prefab projects</span></div>
+<div><b>50+</b><span>house installation models</span></div>
+<div><b>3</b><span>peer-reviewed papers</span></div>
 </div>
 
-<section class="wrap sec" id="statement" aria-labelledby="st-h">
-  <div class="sec-head"><h2 id="st-h">Research statement</h2><span class="meta">Open to graduate research assistantships</span></div>
-  <p class="rs-lead">My research focuses on Building Information Modeling (BIM), Automation in Construction, and Computer Vision to improve digital engineering and construction workflows. I aim to integrate Design for Manufacture and Assembly (DfMA), Prefabrication and Off-site Construction, and LiDAR to advance intelligent and automated construction systems.</p>
-  <div class="rstate">
-    <div><div class="rs-k">What I have done</div><p>In my undergraduate research, I used UAV photogrammetry and BIM to monitor construction progress by comparing as-built point clouds with the planned model and schedule.</p></div>
-    <div><div class="rs-k">What I am building toward</div><p>In my current work, I automate prefabrication workflows in Revit and Dynamo so that design data reaches fabrication with fewer manual steps.</p></div>
-    <div><div class="rs-k">What I want to research next</div><p>In graduate research, I want to study how computer vision, LiDAR, digital twins and large language models can keep BIM models closer to site reality.</p></div>
-  </div>
-</section>
-
-<section class="wrap sec" id="publications" aria-labelledby="pub-h">
-  <div class="sec-head"><h2 id="pub-h">Publications &amp; projects</h2><a class="meta" href="https://scholar.google.com/citations?user=PA7FRkMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar ↗</a></div>
-  <div class="atabs" role="tablist" aria-label="Publications and projects"><button role="tab" id="tab0" aria-controls="tp0" aria-selected="true" tabindex="0">Publications</button><button role="tab" id="tab1" aria-controls="tp1" aria-selected="false" tabindex="-1">Research projects</button><button role="tab" id="tab2" aria-controls="tp2" aria-selected="false" tabindex="-1">Industry projects</button><button role="tab" id="tab3" aria-controls="tp3" aria-selected="false" tabindex="-1">Academic projects</button></div>
-  <div role="tabpanel" id="tp0" aria-labelledby="tab0" class="agrid"><article class="acard" id="pub0"><div class="akind">Research article<span class="dot" aria-hidden="true"></span><span class="oa">Open access</span></div><h3><a href="https://doi.org/10.34133/cesci.0022" target="_blank" rel="noopener">Integrated information system for periodic construction progress monitoring: Utilizing UAV, photogrammetry, and BIM</a></h3><div class="aauth"><b>Alinda Bhattacharjee</b>, … Hongtao Dang</div><div class="adate"><i>Civil Engineering Sciences</i> · June 2026</div><div class="alink"><a href="https://doi.org/10.34133/cesci.0022" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="pdfi"><path d="M6 2h9l5 5v15H6z" fill="#fff" stroke="#c4262e" stroke-width="1.4"/><path d="M15 2v5h5" fill="none" stroke="#c4262e" stroke-width="1.4"/><rect x="3" y="11" width="13" height="6" fill="#c4262e"/><text x="9.5" y="15.6" text-anchor="middle" font-size="4.6" font-family="Arial" font-weight="700" fill="#fff">PDF</text></svg>View article</a><button class="citebtn" data-cite-text="Bhattacharjee, A., Rana, M. J., Zaman, A. A. U., &amp; Dang, H. (2026). Integrated information system for periodic construction progress monitoring: Utilizing UAV, photogrammetry, and BIM for enhanced decision-making and optimization. Civil Engineering Sciences, 2, Article 0022. doi:10.34133/cesci.0022">Cite</button></div></article><article class="acard" id="pub1"><div class="akind">Conference paper<span class="dot" aria-hidden="true"></span><span class="">Peer-reviewed</span></div><h3><a href="https://doi.org/10.2991/978-94-6463-884-4_22" target="_blank" rel="noopener">Automation in construction quality control: Integrating UAV, CNNs, and photogrammetry for structural element detection</a></h3><div class="aauth"><b>Alinda Bhattacharjee</b>, … Md Jewel Rana</div><div class="adate"><i>Advances in Engineering Research</i> · 2025</div><div class="alink"><a href="https://doi.org/10.2991/978-94-6463-884-4_22" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="pdfi"><path d="M6 2h9l5 5v15H6z" fill="#fff" stroke="#c4262e" stroke-width="1.4"/><path d="M15 2v5h5" fill="none" stroke="#c4262e" stroke-width="1.4"/><rect x="3" y="11" width="13" height="6" fill="#c4262e"/><text x="9.5" y="15.6" text-anchor="middle" font-size="4.6" font-family="Arial" font-weight="700" fill="#fff">PDF</text></svg>View article</a><button class="citebtn" data-cite-text="Bhattacharjee, A., Ahmed, E., &amp; Rana, M. J. (2025). Automation in construction quality control: Integrating Unmanned Aerial Vehicle (UAV), CNNs, and photogrammetry for structural element detection and measurement precision. Advances in Engineering Research, 181–189. doi:10.2991/978-94-6463-884-4_22">Cite</button></div></article><article class="acard" id="pub2"><div class="akind">Conference paper<span class="dot" aria-hidden="true"></span><span class="">Peer-reviewed</span></div><h3><a href="https://doi.org/10.2991/978-94-6463-884-4_15" target="_blank" rel="noopener">Reducing false alarms in buildings with UAV-based fire detection and monitoring through a cloud-integrated approach</a></h3><div class="aauth">Estiak Ahmed, <b>Alinda Bhattacharjee</b>, Afia Anzum</div><div class="adate"><i>Advances in Engineering Research</i> · 2025</div><div class="alink"><a href="https://doi.org/10.2991/978-94-6463-884-4_15" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="pdfi"><path d="M6 2h9l5 5v15H6z" fill="#fff" stroke="#c4262e" stroke-width="1.4"/><path d="M15 2v5h5" fill="none" stroke="#c4262e" stroke-width="1.4"/><rect x="3" y="11" width="13" height="6" fill="#c4262e"/><text x="9.5" y="15.6" text-anchor="middle" font-size="4.6" font-family="Arial" font-weight="700" fill="#fff">PDF</text></svg>View article</a><button class="citebtn" data-cite-text="Ahmed, E., Bhattacharjee, A., &amp; Anzum, A. (2025). Reducing false alarms in buildings with UAV-based fire detection and monitoring through a cloud-integrated approach. Advances in Engineering Research, 120–127. doi:10.2991/978-94-6463-884-4_15">Cite</button></div></article></div><div role="tabpanel" id="tp1" aria-labelledby="tab1" class="agrid" hidden><article class="acard"><div class="akind">Undergraduate thesis<span class="dot" aria-hidden="true"></span><span class="">KUET</span></div><h3><a href="#research-exp">Real-time construction progress monitoring: Integrating UAV, photogrammetry and BIM technologies</a></h3><div class="aauth"><b>Alinda Bhattacharjee</b></div><div class="adate">Khulna University of Engineering &amp; Technology · 2024</div><div class="alink"><a href="#research-exp"><svg viewBox="0 0 24 24" aria-hidden="true" class="pdfi"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>View details</a></div></article><article class="acard"><div class="akind">Research project<span class="dot" aria-hidden="true"></span><span class="">Journal output</span></div><h3><a href="#pub0">UAV photogrammetry, point clouds and 4D BIM for element-level progress detection in Navisworks</a></h3><div class="aauth"><b>Alinda Bhattacharjee</b>, … Hongtao Dang</div><div class="adate">88.2% accuracy · 2026</div><div class="alink"><a href="#pub0"><svg viewBox="0 0 24 24" aria-hidden="true" class="pdfi"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>View details</a></div></article><article class="acard"><div class="akind">Research project<span class="dot" aria-hidden="true"></span><span class="">Conference output</span></div><h3><a href="#pub1">CNN-based detection of structural elements and measurement precision from UAV imagery</a></h3><div class="aauth"><b>Alinda Bhattacharjee</b>, … Md Jewel Rana</div><div class="adate">2025</div><div class="alink"><a href="#pub1"><svg viewBox="0 0 24 24" aria-hidden="true" class="pdfi"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>View details</a></div></article><article class="acard"><div class="akind">Seminar project<span class="dot" aria-hidden="true"></span><span class="">KUET</span></div><h3><a href="#research-exp">Application of BIM in Building Energy Performance Simulation (BEPS)</a></h3><div class="aauth"><b>Alinda Bhattacharjee</b></div><div class="adate">Khulna University of Engineering &amp; Technology</div><div class="alink"><a href="#research-exp"><svg viewBox="0 0 24 24" aria-hidden="true" class="pdfi"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>View details</a></div></article></div><div role="tabpanel" id="tp2" aria-labelledby="tab2" class="agrid" hidden><article class="acard"><div class="akind">Project case study<span class="dot" aria-hidden="true"></span><span class="">Revit → IFC</span></div><h3><a href="#bim-model-2">MEP installation model for a 126-apartment residential building</a></h3><div class="aauth">Case study with interactive BIM model · drainage, water, heating and ventilation</div><div class="adate">2026</div><div class="alink"><a href="#bim-model-2"><svg viewBox="0 0 24 24" aria-hidden="true" class="pdfi"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>View 3D model</a></div></article><article class="acard"><div class="akind">Project case study<span class="dot" aria-hidden="true"></span><span class="">Revit → IFC</span></div><h3><a href="#bim-model">Complete HVAC and plumbing design for a single-family residential building</a></h3><div class="aauth">Case study with interactive BIM model and navigator</div><div class="adate">2025 – Present</div><div class="alink"><a href="#bim-model"><svg viewBox="0 0 24 24" aria-hidden="true" class="pdfi"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>View 3D model</a></div></article><article class="acard"><div class="akind">Industry project<span class="dot" aria-hidden="true"></span><span class="">Prefabrication</span></div><h3><a href="#experience">Prefabricated HVAC and plumbing design for 7+ multistoried residential and commercial apartments (NEN / ISSO)</a></h3><div class="aauth">Including prefabrication drawings for a 23-story building</div><div class="adate">January 2025 – Present</div><div class="alink"><a href="#experience"><svg viewBox="0 0 24 24" aria-hidden="true" class="pdfi"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>View details</a></div></article><article class="acard"><div class="akind">Industry project<span class="dot" aria-hidden="true"></span><span class="">NEN / ISSO</span></div><h3><a href="#residential-tech">50+ complete HVAC and plumbing installation models for single residential houses</a></h3><div class="aauth">Autodesk Revit · Dutch NEN and ISSO compliance</div><div class="adate">2025 – Present</div><div class="alink"><a href="#residential-tech"><svg viewBox="0 0 24 24" aria-hidden="true" class="pdfi"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>View technical note</a></div></article><article class="acard"><div class="akind">Automation<span class="dot" aria-hidden="true"></span><span class="">Dynamo</span></div><h3><a href="#experience">Automated prefabrication assemblies and RFA families for plumbing and ventilation systems</a></h3><div class="aauth">Plus visual-programming checks of reducer and Muff (MOF) spigot connections</div><div class="adate">2025 – Present</div><div class="alink"><a href="#experience"><svg viewBox="0 0 24 24" aria-hidden="true" class="pdfi"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>View details</a></div></article><article class="acard"><div class="akind">Calculation project<span class="dot" aria-hidden="true"></span><span class="">Vabi Elements</span></div><h3><a href="#heat-loss">Heat-loss calculation with Vabi Elements to NEN-EN 12831 and ISSO 51 / 53 / 57</a></h3><div class="aauth">Room-by-room heating demand, cooling load and zone-specific calculations</div><div class="adate">Technical note</div><div class="alink"><a href="#heat-loss"><svg viewBox="0 0 24 24" aria-hidden="true" class="pdfi"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>View technical note</a></div></article></div><div role="tabpanel" id="tp3" aria-labelledby="tab3" class="agrid" hidden><article class="acard"><div class="akind">Academic project<span class="dot" aria-hidden="true"></span><span class="">ETABS</span></div><h3><a href="#projects">Structural analysis of a twelve-story residential building</a></h3><div class="aauth">Structural modelling and analysis</div><div class="adate">KUET</div><div class="alink"><a href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true" class="pdfi"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>View details</a></div></article><article class="acard"><div class="akind">Academic project<span class="dot" aria-hidden="true"></span><span class="">Primavera P6</span></div><h3><a href="#projects">Project planning and scheduling with duration optimization</a></h3><div class="aauth">WBS, scheduling and resource allocation</div><div class="adate">KUET</div><div class="alink"><a href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true" class="pdfi"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>View details</a></div></article><article class="acard"><div class="akind">Academic project<span class="dot" aria-hidden="true"></span><span class="">Group project</span></div><h3><a href="#projects">Residential building design and estimation</a></h3><div class="aauth">Working drawings (5-story) and material cost estimate (6-story)</div><div class="adate">KUET</div><div class="alink"><a href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true" class="pdfi"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>View details</a></div></article></div>
-</section>
-
-<section class="wrap sec" id="experience" aria-labelledby="ex-h">
-  <div class="sec-head"><h2 id="ex-h">Professional experience</h2><span class="meta">Prefabrication design automation · HVAC &amp; plumbing</span></div>
-  <div class="item">
-    <div class="figures" aria-label="Key figures">
-      <div class="fig"><div class="n">7+</div><div class="l">Multistoried prefab projects (NEN/ISSO)</div></div>
-      <div class="fig"><div class="n">23-story</div><div class="l">Building with HVAC &amp; plumbing prefab drawings</div></div>
-      <div class="fig"><div class="n">50+</div><div class="l">HVAC + plumbing installation models (NEN/ISSO)</div></div>
-      <div class="fig"><div class="n">200+</div><div class="l">HVAC heat-load calculations</div></div>
-    </div>
-    <ul class="pts">
-      <li>Delivered prefabricated design and development for 7+ multistoried residential and commercial apartment projects in compliance with Dutch <a href="https://www.nen.nl/" target="_blank" rel="noopener">NEN ↗</a> and <a href="https://www.isso.nl/" target="_blank" rel="noopener">ISSO ↗</a> standards, including HVAC and plumbing prefabrication drawings for a 23-story residential building.</li>
-      <li>Produced 50+ complete HVAC and plumbing installation models for single residential buildings in Autodesk Revit, compliant with Dutch <a href="https://www.nen.nl/" target="_blank" rel="noopener">NEN ↗</a> and <a href="https://www.isso.nl/" target="_blank" rel="noopener">ISSO ↗</a> standards.</li>
-      <li>Performed 200+ HVAC heat-load calculations and MEP coordination as Project Engineer.</li>
-      <li>Used Dynamo to automate prefabrication assemblies for plumbing and ventilation systems and to generate RFA families for complete apartment plumbing assemblies with accurate connector placement.</li>
-      <li>Developed visual programming workflows to verify pipe-to-reducer connections and Muff (MOF) spigot connections in plumbing and ventilation systems.</li>
-    </ul>
-    <article class="case" id="bim-model" aria-labelledby="case-t">
-      <div class="label">Project case study · Single-family residential building</div>
-      <h3 class="case-t" id="case-t">Complete HVAC &amp; Plumbing Design for a Single-Family Residential Building</h3>
-      <p class="case-lead">Complete HVAC and plumbing design and development for a single-family house, carried out by Alinda Bhattacharjee from the architectural information supplied for the project. The work covered the engineering calculations, system layout and spatial coordination required to turn that input into an installable design, delivered as a coordinated BIM model and IFC file.</p>
-      <dl class="case-meta">
-        <div><dt>Project inputs</dt><dd>Building Decree report · architectural drawings · architectural IFC model</dd></div>
-        <div><dt>Disciplines</dt><dd>Ventilation · heating · domestic water · drainage · PVT piping</dd></div>
-        <div><dt>Deliverable</dt><dd>Coordinated MEP BIM model · IFC</dd></div>
-        <div><dt>Software</dt><dd>Autodesk Revit → IFC</dd></div>
-      </dl>
-      <div class="case-sec">
-        <h4>Engineering scope</h4>
-        <ol class="case-flow" aria-label="Design workflow"><li>Architectural input</li><li>Engineering calculations</li><li>HVAC &amp; plumbing systems</li><li>Spatial coordination</li><li>Installation checks</li><li>Coordinated BIM model</li><li>IFC</li></ol>
-      </div>
-      <div class="case-grid">
-        <section class="case-sec" aria-labelledby="case-hvac">
-          <h4 id="case-hvac">HVAC design</h4>
-          <dl class="case-list">
-            <dt>Ventilation</dt><dd>Ventilation balance, airflow and restriction-ring calculations; duct sizing and routing; valve placement.</dd>
-            <dt>Heating</dt><dd>Heat-loss calculations to determine the required heat-pump capacity, followed by the principal scheme and selection of the ventilation unit on the calculated demand.</dd>
-            <dt>Technical room</dt><dd>Layout planned for distribution boxes, equipment, routing and installation access within the available space.</dd>
-            <dt>Acoustics</dt><dd>Acoustic performance was considered in the system design, with attention to applicable NEN/ISO requirements and the intended noise limits.</dd>
-          </dl>
-        </section>
-        <section class="case-sec" aria-labelledby="case-pl">
-          <h4 id="case-pl">Plumbing design</h4>
-          <dl class="case-list">
-            <dt>Water supply</dt><dd>Water-flow calculations and domestic water distribution.</dd>
-            <dt>Drainage</dt><dd>Sewage capacity calculations and drainage routing.</dd>
-            <dt>Coordination</dt><dd>Pipe routes fitted within the available architectural and technical space, with installation access and the building layout considered throughout.</dd>
-          </dl>
-        </section>
-        <section class="case-sec" aria-labelledby="case-pvt">
-          <h4 id="case-pvt">PVT solar integration</h4>
-          <p>The building also incorporates a PVT solar panel system, which required the associated piping network to be engineered and coordinated with the overall installation. Bronze piping was used for this part of the system.</p>
-        </section>
-        <section class="case-sec" aria-labelledby="case-bim">
-          <h4 id="case-bim">BIM &amp; coordination</h4>
-          <p>All systems were developed in a BIM workflow and coordinated against the architectural model, so the model reflects real space, routing and installation requirements, not calculation output alone. The coordinated model was delivered as IFC.</p>
-        </section>
-      </div>
-
-      <h4 class="bv-h">Interactive BIM model</h4>
-      <div class="bv-pair">
-      <div class="bv" id="bv">
-        <div class="bv-bar" role="toolbar" aria-label="Model viewer controls">
-          <span class="bv-sp"></span>
-          <button type="button" class="bv-b" id="bvFit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Fit view</button>
-          <button type="button" class="bv-b" id="bvReset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg>Reset view</button>
-          <button type="button" class="bv-b" id="bvFull"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><span>Fullscreen</span></button>
-        </div>
-        <div class="bv-stage" id="bvStage">
-          <div class="bv-load" id="bvLoad" aria-live="polite"><span>Loading 3D model</span><b><i id="bvBar"></i></b></div>
-        </div>
-        <ul class="bv-leg" aria-label="System colours"><li><i style="background:#c4262e"></i>Heating flow</li><li><i style="background:#0c7dbb"></i>Heating return</li><li><i style="background:#3ba55c"></i>Ventilation supply</li><li><i style="background:#a8a7a2"></i>Ventilation exhaust</li><li><i style="background:#1f2d7b"></i>Cold water</li><li><i style="background:#e9711c"></i>Hot water</li><li><i style="background:#6b6b6b"></i>Drainage</li><li><i style="background:#c3c7cd"></i>Equipment, fittings &amp; supports</li></ul>
-      </div>
-      <figure class="bvv" aria-labelledby="bvv-t">
-        <div class="bv-bar"><span class="bvv-t" id="bvv-t">Project video</span></div>
-        <div class="bvv-stage">
-          <!-- VIDEO SOURCE: project-video.mp4 + project-video.webm (place next to index.html). Poster: project-video-poster.jpg -->
-          <video controls playsinline preload="metadata" poster="project-video-poster.jpg">
-            <source src="project-video.mp4" type="video/mp4">
-            <source src="project-video.webm" type="video/webm">
-            Your browser cannot play this video. <a href="project-video.mp4">Download the video</a>.
-          </video>
-        </div>
-        <figcaption class="bvv-cap">Video of the same HVAC and plumbing BIM model (31 s, no audio).</figcaption>
-      </figure>
-      </div>
-      <p class="bv-hint">Drag to rotate · scroll or pinch to zoom · right-drag or two fingers to pan. IFC geometry simplified for web display.</p>
-      <aside class="collab-cta" aria-label="Research collaboration">
-        <p>Interested in this project or in my work more broadly? I am open to discussing potential research collaborations. Send me a message and I will reply by email.</p>
-        <a class="btn" href="#get-in-touch">Discuss a Collaboration <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
-      </aside>
-    </article>
-    <article class="case" id="bim-model-2" aria-labelledby="case2-t">
-      <div class="label">Project case study · 126-apartment residential building</div>
-      <h3 class="case-t" id="case2-t">MEP Installation Model for a 126-Apartment Residential Building</h3>
-      <p class="case-lead">Installation (W) model for a new-build residential complex of 126 apartments in Leeuwarden, the Netherlands, modelled by Alinda Bhattacharjee in Autodesk Revit and delivered as IFC. The model brings drainage, water supply, heating and ventilation together across nine building levels, including the individual heat-pump installation of every apartment.</p>
-      <dl class="case-meta">
-        <div><dt>Building</dt><dd>126 apartments · 9 levels (foundation to seventh floor)</dd></div>
-        <div><dt>Disciplines</dt><dd>Drainage · rainwater · cold &amp; heated tap water · heating · ventilation · dry fire riser</dd></div>
-        <div><dt>Model</dt><dd>≈40,000 MEP elements · 548 MB IFC</dd></div>
-        <div><dt>Software</dt><dd>Autodesk Revit → IFC 2x3</dd></div>
-      </dl>
-      <div class="case-grid">
-        <section class="case-sec" aria-labelledby="case2-pl">
-          <h4 id="case2-pl">Drainage &amp; water supply</h4>
-          <dl class="case-list">
-            <dt>Drainage</dt><dd>Sewer drainage and a separate rainwater system through all building levels, with floor drains in the wet areas.</dd>
-            <dt>Water supply</dt><dd>Cold drinking-water and heated tap-water distribution to every apartment, with a water meter per dwelling.</dd>
-            <dt>Sanitary</dt><dd>Wall-hung WCs with concealed cisterns, washbasins and hand basins connected to the drainage and water systems.</dd>
-          </dl>
-        </section>
-        <section class="case-sec" aria-labelledby="case2-hv">
-          <h4 id="case2-hv">Heating &amp; ventilation</h4>
-          <dl class="case-list">
-            <dt>Heat pumps</dt><dd>A heat-pump module per apartment with hot-water storage, connected to the heating flow and return pipework through distribution manifolds.</dd>
-            <dt>Ventilation</dt><dd>A heat-recovery ventilation unit per apartment, with supply and extract ductwork, outdoor-air intake and exhaust routes.</dd>
-            <dt>Fire &amp; sleeves</dt><dd>A dry fire riser with hydrant connections, plus sleeves reserved for electrical, data and heat-pump connections.</dd>
-          </dl>
-        </section>
-      </div>
-
-      <h4 class="bv-h">Interactive BIM model</h4>
-      <div class="bv" id="bv2">
-        <div class="bv-bar" role="toolbar" aria-label="Model viewer controls">
-          <span class="bv-sp"></span>
-          <button type="button" class="bv-b" id="bv2Fit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Fit view</button>
-          <button type="button" class="bv-b" id="bv2Reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg>Reset view</button>
-          <button type="button" class="bv-b" id="bv2Full"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><span>Fullscreen</span></button>
-        </div>
-        <div class="bv-stage" id="bv2Stage">
-          <div class="bv-load" id="bv2Load" aria-live="polite" style="background-image:url(model-2-poster.webp)"><span>Loading 3D model (3.7 MB)</span><b><i id="bv2Bar"></i></b></div>
-        </div>
-        <ul class="bv-leg" aria-label="System colours"><li><i style="background:#c4262e"></i>Heating flow</li><li><i style="background:#0c7dbb"></i>Heating return</li><li><i style="background:#3ba55c"></i>Ventilation supply</li><li><i style="background:#a8a7a2"></i>Ventilation extract &amp; exhaust</li><li><i style="background:#5fb3a8"></i>Outdoor air intake</li><li><i style="background:#1f2d7b"></i>Cold water</li><li><i style="background:#e9711c"></i>Heated tap water</li><li><i style="background:#6b6b6b"></i>Drainage</li><li><i style="background:#8e6cc0"></i>Rainwater</li><li><i style="background:#f2b705"></i>Dry fire riser</li><li><i style="background:#c9b37e"></i>Sleeves (electrical, data, heat pump)</li><li><i style="background:#e2ddd2"></i>Sanitary fixtures</li><li><i style="background:#c3c7cd"></i>Equipment &amp; fittings</li></ul>
-      </div>
-      <p class="bv-hint">Drag to rotate · scroll or pinch to zoom · right-drag or two fingers to pan. IFC geometry simplified for web display (548 MB IFC → 3.7 MB web model).</p>
-    </article>
-
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.183.2/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.183.2/examples/jsm/"}}</script>
-<script type="module">
-const root=document.getElementById('bv'); if(root){
-const $=id=>document.getElementById(id); const stage=$('bvStage');
-const COL={vent_supply:'#3ba55c',vent_exhaust:'#a8a7a2',heat_flow:'#c4262e',heat_return:'#0c7dbb',hot_water:'#e9711c',cold_water:'#1f2d7b',drainage:'#6b6b6b',arch:'#cfd5dc'};
-const GREY='#c3c7cd';
-$('bvFull').addEventListener('click',()=>{if(document.fullscreenElement)document.exitFullscreen();else (root.requestFullscreen||root.webkitRequestFullscreen||(()=>{})).call(root);});
-document.addEventListener('fullscreenchange',()=>{$('bvFull').querySelector('span').textContent=document.fullscreenElement===root?'Exit fullscreen':'Fullscreen';});
-let started=false;
-const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;io.disconnect();init().catch(e=>{$('bvLoad').querySelector('span').textContent='The 3D model could not be loaded.';console.error(e);});}},{rootMargin:'300px'});
-io.observe(root.closest('.case')||root);
-async function init(){
-  const THREE=await import('three');
-  const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
-  const {DRACOLoader}=await import('three/addons/loaders/DRACOLoader.js');
-  const {OrbitControls}=await import('three/addons/controls/OrbitControls.js');
-  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setClearColor(0x000000,0);
-  renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.NeutralToneMapping;
-  stage.prepend(renderer.domElement);
-  const scene=new THREE.Scene();
-  scene.add(new THREE.HemisphereLight(0xffffff,0x9aa3ad,2.2));
-  const sun=new THREE.DirectionalLight(0xffffff,1.6); sun.position.set(-6,10,8); scene.add(sun);
-  const camera=new THREE.PerspectiveCamera(30,1,0.05,500);
-  const controls=new OrbitControls(camera,renderer.domElement);
-  controls.enableDamping=true; controls.dampingFactor=0.08; controls.autoRotate=true; controls.autoRotateSpeed=0.6;
-  controls.addEventListener('start',()=>{controls.autoRotate=false;});
-  const draco=new DRACOLoader(); draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.183.2/examples/jsm/libs/draco/gltf/');
-  const loader=new GLTFLoader(); loader.setDRACOLoader(draco);
-  const gltf=await new Promise((res,rej)=>loader.load('model.glb',res,e=>{if(e.total)$('bvBar').style.width=Math.round(e.loaded/e.total*100)+'%';},async()=>{try{const t=await (await fetch('model.b64.txt')).text();const bin=Uint8Array.from(atob(t.trim()),c=>c.charCodeAt(0));loader.parse(bin.buffer,'',res,rej);}catch(x){rej(x);}}));
-  const meta=gltf.scene.userData.meta||[];
-  const mats={};const mat=g=>mats[g]||(mats[g]=new THREE.MeshStandardMaterial({color:COL[g]||GREY,roughness:0.7,metalness:0,side:THREE.DoubleSide,transparent:g==='arch',opacity:g==='arch'?0.35:1,depthWrite:g!=='arch'}));
-  const meshes=[];
-  gltf.scene.traverse(o=>{if(o.isMesh){let n=o;while(n&&!/^e\d+$/.test(n.name))n=n.parent;const m=meta[n?+n.name.slice(1):-1];o.material=mat(m?m[0]:'other');meshes.push(o);}});
-  scene.add(gltf.scene);
-  const DIR=new THREE.Vector3().setFromSphericalCoords(1,THREE.MathUtils.degToRad(68),THREE.MathUtils.degToRad(-35));
-  function fit(dir){const box=new THREE.Box3();meshes.forEach(m=>box.expandByObject(m));const sph=box.getBoundingSphere(new THREE.Sphere());
-    const d=dir||camera.position.clone().sub(controls.target).normalize();const fov=THREE.MathUtils.degToRad(camera.fov);
-    const dist=sph.radius/Math.sin(Math.min(fov,2*Math.atan(Math.tan(fov/2)*camera.aspect))/2);
-    controls.target.copy(sph.center);camera.position.copy(sph.center).addScaledVector(d,dist);camera.near=dist/100;camera.far=dist*10;camera.updateProjectionMatrix();controls.update();need=true;}
-  $('bvFit').addEventListener('click',()=>fit());
-  $('bvReset').addEventListener('click',()=>{fit(DIR);controls.autoRotate=true;});
-  let need=true,onScreen=true;
-  function size(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();need=true;}
-  new ResizeObserver(size).observe(stage); size();
-  new IntersectionObserver(es=>{onScreen=es[0].isIntersecting;}).observe(root);
-  controls.addEventListener('change',()=>need=true);
-  fit(DIR); $('bvLoad').hidden=true; root.classList.add('ready');
-  (function loop(){requestAnimationFrame(loop);if(!onScreen)return;const moved=controls.update();if(need||moved||controls.autoRotate){renderer.render(scene,camera);need=false;}})();
-}}
-</script>
-<script type="module">
-const root=document.getElementById('bv2'); if(root){
-const $=id=>document.getElementById(id); const stage=$('bv2Stage');
-const COL={heat_flow:'#c4262e',heat_return:'#0c7dbb',vent_supply:'#3ba55c',vent_exhaust:'#a8a7a2',vent_intake:'#5fb3a8',cold_water:'#1f2d7b',hot_water:'#e9711c',drainage:'#6b6b6b',rainwater:'#8e6cc0',fire:'#f2b705',sleeves:'#c9b37e',sanitary:'#e2ddd2',equipment:'#c3c7cd'};
-const GREY='#c3c7cd';
-$('bv2Full').addEventListener('click',()=>{if(document.fullscreenElement)document.exitFullscreen();else (root.requestFullscreen||root.webkitRequestFullscreen||(()=>{})).call(root);});
-document.addEventListener('fullscreenchange',()=>{$('bv2Full').querySelector('span').textContent=document.fullscreenElement===root?'Exit fullscreen':'Fullscreen';});
-let started=false;
-const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;io.disconnect();init().catch(e=>{$('bv2Load').querySelector('span').textContent='The 3D model could not be loaded.';console.error(e);});}},{rootMargin:'300px'});
-io.observe(root.closest('.case')||root);
-async function init(){
-  const THREE=await import('three');
-  const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
-  const {DRACOLoader}=await import('three/addons/loaders/DRACOLoader.js');
-  const {OrbitControls}=await import('three/addons/controls/OrbitControls.js');
-  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setClearColor(0x000000,0);
-  renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.NeutralToneMapping;
-  stage.prepend(renderer.domElement);
-  const scene=new THREE.Scene();
-  scene.add(new THREE.HemisphereLight(0xffffff,0x9aa3ad,2.2));
-  const sun=new THREE.DirectionalLight(0xffffff,1.6); sun.position.set(-6,10,8); scene.add(sun);
-  const camera=new THREE.PerspectiveCamera(30,1,0.05,2000);
-  const controls=new OrbitControls(camera,renderer.domElement);
-  controls.enableDamping=true; controls.dampingFactor=0.08; controls.autoRotate=true; controls.autoRotateSpeed=0.4;
-  controls.addEventListener('start',()=>{controls.autoRotate=false;});
-  const draco=new DRACOLoader(); draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.183.2/examples/jsm/libs/draco/gltf/');
-  const loader=new GLTFLoader(); loader.setDRACOLoader(draco);
-  const gltf=await new Promise((res,rej)=>loader.load('model-2.glb',res,e=>{if(e.total)$('bv2Bar').style.width=Math.round(e.loaded/e.total*100)+'%';},rej));
-  const mats={};const mat=g=>mats[g]||(mats[g]=new THREE.MeshStandardMaterial({color:COL[g]||GREY,roughness:0.7,metalness:0,side:THREE.DoubleSide,flatShading:true}));
-  const meshes=[];
-  gltf.scene.traverse(o=>{if(o.isMesh){let n=o,g=null;while(n&&!g){if(COL[n.name])g=n.name;n=n.parent;}o.material=mat(g||'equipment');meshes.push(o);}});
-  scene.add(gltf.scene);
-  const DIR=new THREE.Vector3().setFromSphericalCoords(1,THREE.MathUtils.degToRad(66),THREE.MathUtils.degToRad(-38));
-  const box=new THREE.Box3();
-  function fit(dir){box.makeEmpty();meshes.forEach(m=>box.expandByObject(m));const c=box.getCenter(new THREE.Vector3());
-    const d=(dir||camera.position.clone().sub(controls.target)).clone().normalize();
-    const f=d.clone().negate(),right=new THREE.Vector3().crossVectors(f,new THREE.Vector3(0,1,0)).normalize(),up=new THREE.Vector3().crossVectors(right,f);
-    const tv=Math.tan(THREE.MathUtils.degToRad(camera.fov)/2),th=tv*camera.aspect;let dist=0;
-    for(let i=0;i<8;i++){const p=new THREE.Vector3(i&1?box.max.x:box.min.x,i&2?box.max.y:box.min.y,i&4?box.max.z:box.min.z).sub(c);
-      const z=p.dot(d);dist=Math.max(dist,z+Math.abs(p.dot(right))/th,z+Math.abs(p.dot(up))/tv);}
-    dist*=0.92;controls.target.copy(c);camera.position.copy(c).addScaledVector(d,dist);camera.near=dist/300;camera.far=dist*10;camera.updateProjectionMatrix();controls.update();need=true;}
-  $('bv2Fit').addEventListener('click',()=>fit());
-  $('bv2Reset').addEventListener('click',()=>{fit(DIR);controls.autoRotate=true;});
-  let need=true,onScreen=true;
-  function size(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();need=true;}
-  new ResizeObserver(size).observe(stage); size();
-  new IntersectionObserver(es=>{onScreen=es[0].isIntersecting;}).observe(root);
-  controls.addEventListener('change',()=>need=true);
-  fit(DIR); $('bv2Load').hidden=true; root.classList.add('ready');
-  (function loop(){requestAnimationFrame(loop);if(!onScreen)return;const moved=controls.update();if(need||moved||controls.autoRotate){renderer.render(scene,camera);need=false;}})();
-}}
-</script>
-
-
-
-
-
-  </div>
-
-</section>
-
-
-
-
-
-<section class="wrap sec" id="notes" aria-labelledby="nt-h">
-  <div class="sec-head"><h2 id="nt-h">Technical notes</h2><span class="meta">Prefabricated housing · Heat-loss calculation</span></div>
-  <div class="notes">
-    <article class="tnote" id="residential-tech" aria-labelledby="tn-title">
-      <div class="tn-head">
-        <div class="label">Technical note · Project documentation · HVAC &amp; plumbing installation modelling</div>
-        <h3 id="tn-title">Prefabricated modular timber single-family houses: technical basis for HVAC and plumbing installation modelling</h3>
-        <div class="authors"><b>Alinda Bhattacharjee</b></div>
-        <div class="tn-meta">Compiled from the manufacturer’s 2025 technical specification · Client, product and project names withheld</div>
-      </div>
-      <div class="tn-abs">
-        <h4>Summary</h4>
-        <p>This note documents the technical parameters that governed the HVAC and plumbing installation models produced for 50+ prefabricated single-family houses in the Netherlands. The houses are factory-built timber-frame dwellings with cross-laminated timber (CLT) upper floors and a prefabricated concrete ground floor, delivered to site at finished level. Ten ground-bound variants in two typologies (one-storey and two-storey, both with pitched roofs) span 80–155 m² gross floor area. All dwellings are all-electric: a heat pump supplies underfloor heating and domestic hot water via a buffer vessel, ventilation is balanced with heat recovery, and roof-integrated PV supplies on-site generation. Design targets include envelope Rc values of 6.3 / 4.7 / 4.0 m²K/W (roof / façade / floor), airtightness qv;10 ≤ 0.4 dm³/s·m², energy label A+++ or better and an environmental performance (MPG) below 0.5. The models were coordinated to Dutch NEN and ISSO requirements.</p>
-        <p class="kw"><b>Keywords:</b> prefabrication; modular timber housing; CLT; all-electric; heat pump; balanced ventilation with heat recovery; BENG; NEN 1010; ISSO; installation modelling; DfMA</p>
-        <a class="btn" href="technical-note-prefab-timber-houses.html">Read full technical note <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
-      </div>
-      
-    </article>
-    <article class="tnote" id="heat-loss" aria-labelledby="hl-title">
-      <div class="tn-head">
-        <div class="label">Technical note · Service · Heat-loss calculation</div>
-        <h3 id="hl-title">Heat-loss calculation for HVAC system sizing: room-by-room heating and cooling demand in Vabi Elements</h3>
-        <div class="authors"><b>Alinda Bhattacharjee</b></div>
-        <div class="tn-meta">Vabi Elements · NEN-EN 12831 · ISSO 51 / 53 / 57</div>
-      </div>
-      <div class="tn-abs">
-        <h4>Summary</h4>
-        <p>I carry out room-by-room heat-loss calculations in Vabi Elements to determine the heating capacity each room needs, as a traceable basis for HVAC system sizing. Each calculation takes into account geometry and orientation, construction Rc-values, window and door U-values, ventilation, infiltration, indoor and outdoor design temperatures, thermal bridges and system losses. Calculations follow NEN-EN 12831 and ISSO 51 / 53 / 57.</p>
-        <p class="kw"><b>Keywords:</b> heat-loss calculation; heating demand; cooling load; Vabi Elements; NEN-EN 12831; ISSO 51 / 53 / 57; Rc-value; U-value; HVAC system sizing</p>
-        <a class="btn" href="technical-note-heat-loss.html">Read full technical note <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
-      </div>
-      
-    </article>
-  </div>
-</section>
-
-<section class="wrap sec" id="research-exp" aria-labelledby="rx-h">
-  <div class="sec-head"><h2 id="rx-h">Thesis &amp; seminar work</h2><span class="meta">KUET</span></div>
-  <ul class="list">
-    <li class="item">
-      <div class="label">Undergraduate thesis · Khulna University of Engineering &amp; Technology (KUET)</div>
-      <span class="item-title">Real-Time Construction Progress Monitoring: Integrating UAV, Photogrammetry and BIM Technologies</span>
-      <ul class="pts">
-        <li>Monitored construction progress of the Foreign Student’s Dormitory and Visiting Faculty Accommodation at KUET through UAV (drone) operation and photogrammetric analysis.</li>
-        <li>Generated point clouds from UAV imagery to support BIM-integrated progress monitoring.</li>
-      </ul>
-    </li>
-    <li class="item">
-      <div class="label">Seminar project · Khulna University of Engineering &amp; Technology (KUET)</div>
-      <span class="item-title">Application of BIM in Building Energy Performance Simulation (BEPS)</span>
-    </li>
-  </ul>
-</section>
-
-
-
-<section class="wrap sec" id="skills" aria-labelledby="sk-h">
-  <div class="sec-head"><h2 id="sk-h">Technical skills</h2><span class="meta">Software, methods and tools</span></div>
-  <div class="tbl-wrap">
-    <table>
-      <tbody>
-        <tr><th scope="row">BIM &amp; MEP</th><td>Autodesk Revit (HVAC/MEP, prefabrication and installation modeling), Dynamo, Navisworks, Autodesk Construction Cloud, Fusion 360, Autodesk Design Review</td></tr>
-        <tr><th scope="row">Reality Capture</th><td>UAV operation, DroneDeploy, RealityCapture, photogrammetry, point clouds</td></tr>
-        <tr><th scope="row">Programming</th><td>Python, C++</td></tr>
-        <tr><th scope="row">ML Libraries</th><td>scikit-learn, PyTorch, NumPy, pandas, matplotlib</td></tr>
-        <tr><th scope="row">ML Methods</th><td>Regression, tree-based and boosting methods, SVM, clustering, DNN, CNN, RNN, Transformers</td></tr>
-        <tr><th scope="row">Engineering</th><td>AutoCAD, ETABS, Autodesk Robot Structural Analysis</td></tr>
-        <tr><th scope="row">Management</th><td>Primavera P6, MS Project</td></tr>
-        <tr><th scope="row">Visualization</th><td>SketchUp, Enscape, Lumion</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<div class="wrap twocol">
-  <section class="sec" id="training" aria-labelledby="tr-h">
-    <div class="sec-head"><h2 id="tr-h">Training</h2></div>
-    <ul class="list">
-      <li class="item">
-        <div class="label">BUET · IAC, Batch 30</div>
-        <span class="item-title">Applied Machine Learning</span>
-        <p style="margin:6px 0 0;font-size:16px">Supervised and unsupervised learning, deep learning (DNN, CNN, RNN, Transformers), model evaluation (cross-validation, ROC-AUC, precision/recall), feature engineering and data preprocessing.</p>
-      </li>
-      <li class="item">
-        <div class="label">Phitron · Fall 2024</div>
-        <span class="item-title">Computer Science Fundamentals</span>
-      </li>
-    </ul>
-  </section>
-  <section class="sec" id="projects" aria-labelledby="pr-h">
-    <div class="sec-head"><h2 id="pr-h">Academic projects</h2></div>
-    <ul class="list">
-      <li class="item"><span class="item-title">Structural Analysis of a Twelve-Story Residential Building</span><p style="margin:4px 0 0;font-size:16px">Structural modeling and analysis using ETABS.</p></li>
-      <li class="item"><span class="item-title">Project Planning and Scheduling</span><p style="margin:4px 0 0;font-size:16px">WBS, scheduling, and resource allocation with project-duration optimization in Primavera P6.</p></li>
-      <li class="item"><div class="label">Group projects</div><span class="item-title">Residential Building Design and Estimation</span><p style="margin:4px 0 0;font-size:16px">Complete working drawings for a five-story residential building; material cost estimate for a six-story residential building.</p></li>
-    </ul>
-  </section>
+<section class="sec" id="expertise" aria-labelledby="xp-h">
+<div class="eyebrow">What I do</div>
+<h2 id="xp-h">Areas of expertise</h2>
+<p class="sec-intro">Three connected areas, all aimed at one goal: keeping construction projects within time, cost and scope through reliable building information.</p>
+<div class="areas">
+<a class="area" href="#energy"><span class="dot c-energy"></span><h3>Building energy &amp; HVAC</h3><p>Heat-loss, water-flow and ventilation-balance calculations, and the heating, heat-pump and ventilation systems designed from them for net-zero-oriented Dutch housing.</p><span class="more">See projects →</span></a>
+<a class="area" href="#prefab"><span class="dot c-prefab"></span><h3>Prefabrication &amp; automation</h3><p>Installation designs broken down into off-site assemblies, production drawings and bills of materials, with Dynamo and pyRevit removing repetitive steps.</p><span class="more">See projects →</span></a>
+<a class="area" href="#research"><span class="dot c-ifc"></span><h3>Digital engineering &amp; computer vision</h3><p>Parameter-rich IFC models and equipment skids, plus research that uses UAVs, point clouds, 4D BIM and deep learning to check what is built against the model.</p><span class="more">See research →</span></a>
 </div>
-
-<div class="wrap twocol">
-  <section class="sec" id="leadership" aria-labelledby="ld-h">
-    <div class="sec-head"><h2 id="ld-h">Leadership experience</h2></div>
-    <ul class="list">
-      <li class="item"><div class="label">BECM Technical Club, KUET · <span class="dates">May 2023 – April 2024</span></div><span class="item-title">Vice President</span><p style="margin:4px 0 0;font-size:16px">Supported technical and educational initiatives, organized training sessions, and mentored junior students.</p></li>
-      <li class="item"><div class="label">BECM Technical Club, KUET · <span class="dates">June 2022 – May 2023</span></div><span class="item-title">Program Coordinator</span><p style="margin:4px 0 0;font-size:16px">Organized and conducted training sessions on Revit, AutoCAD, and ETABS for junior students.</p></li>
-      <li class="item"><div class="label">BUILTECH FEST 5.0, KUET · <span class="dates">September 2023 – May 2024</span></div><span class="item-title">Organizing Secretary</span><p style="margin:4px 0 0;font-size:16px">Coordinated advertising, promotional content, drone videography, and event documentation.</p></li>
-    </ul>
-  </section>
-  <section class="sec" id="languages" aria-labelledby="lg-h">
-    <div class="sec-head"><h2 id="lg-h">Languages</h2></div>
-    <ul class="list">
-      <li class="item"><span class="item-title">Bengali</span><div class="label">Native</div></li>
-      <li class="item"><span class="item-title">English</span><div class="label">Excellent reading and writing; good speaking</div></li>
-    </ul>
-  </section>
-</div>
-
-<section class="wrap sec" id="contact" aria-labelledby="ct-h">
-  <div class="sec-head"><h2 id="ct-h">Contact</h2><span class="meta">Open to research collaborations</span></div>
-  <p style="margin:18px 0 0">Open to graduate assistantships, research collaborations and BIM engineering opportunities.</p>
-  <div class="profiles"><div class="k">Profiles</div><ul><li><a href="https://www.linkedin.com/in/alinda025" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="bi"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span><b>LinkedIn</b><br>linkedin.com/in/alinda025</span></a></li><li><a href="https://scholar.google.com/citations?user=PA7FRkMAAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="bi"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg><span><b>Google Scholar</b><br>scholar.google.com</span></a></li><li><a href="https://orcid.org/0009-0008-6261-5939" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="bi"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg><span><b>ORCID</b><br>orcid.org/0009-0008-6261-5939</span></a></li><li><a href="https://x.com/AlindaBhattach2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="bi"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg><span><b>X</b><br>x.com/AlindaBhattach2</span></a></li><li><a href="https://www.youtube.com/@BIM_Mentor_AEC" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="bi"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span><b>YouTube</b><br>youtube.com/@BIM_Mentor_AEC</span></a></li></ul></div>
 </section>
 
-<section class="wrap sec" id="get-in-touch" aria-labelledby="git-h">
-  <div class="sec-head"><h2 id="git-h">Get in Touch</h2></div>
-  <form class="gform" id="gform" action="https://formspree.io/f/xzedvqdp" method="POST" novalidate>
-    <div><label for="gf-name">Name</label><input id="gf-name" name="name" type="text" autocomplete="name" maxlength="100" required><div class="err" id="gf-name-e"></div></div>
-    <div><label for="gf-email">Email address</label><input id="gf-email" name="email" type="email" autocomplete="email" maxlength="150" required><div class="err" id="gf-email-e"></div></div>
-    <div class="full"><label for="gf-subject">Subject</label><input id="gf-subject" name="subject" type="text" maxlength="150" required><div class="err" id="gf-subject-e"></div></div>
-    <div class="full"><label for="gf-message">Message</label><textarea id="gf-message" name="message" maxlength="5000" required></textarea><div class="err" id="gf-message-e"></div></div>
-    <div class="hp" aria-hidden="true"><label for="gf-gotcha">Leave this field empty</label><input id="gf-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
-    <input type="hidden" name="_subject" id="gf-_subject" value="">
-    <div class="full"><button class="btn" type="submit" id="gf-send">Send Message</button></div>
-    <p class="gform-status" id="gf-status" role="status" aria-live="polite"></p>
-  </form>
+<section class="sec" id="publications" aria-labelledby="pub-h">
+<div class="eyebrow">Published works</div>
+<h2 id="pub-h">Publications</h2>
+<p class="sec-intro">Peer-reviewed work on UAV photogrammetry, 4D BIM and computer vision for construction.</p>
+<div class="entry"><figure class="ph " data-file="images/research-uav-4dbim.webp"><img src="images/research-uav-4dbim.webp" alt="UAV point cloud compared with the 4D BIM model" decoding="async"><figcaption><span class="tile-t">UAV point cloud compared with the 4D BIM model</span></figcaption></figure>
+<div class="pub" style="padding:0;border:0">
+<div class="kind">Journal article · Open access</div>
+<h3><a href="https://www.sciencedirect.com/org/science/article/pii/S3067780726000091" target="_blank" rel="noopener">Integrated information system for periodic construction progress monitoring: Utilizing UAV, photogrammetry, and BIM for enhanced decision-making and optimization</a></h3>
+<div class="meta authors"><b>Bhattacharjee, A.</b>, Rana, M. J., Zaman, A. A. U., &amp; Dang, H. · <em>Civil Engineering Sciences</em>, 2, Article 0022 · 2026</div>
+<p>UAV imagery processed into point clouds and compared with a 4D BIM model in Navisworks to measure element-level progress against the schedule.</p>
+<p class="how"><b>How the algorithm works.</b> A C# tool built on the Navisworks API takes every element of the 4D BIM model and checks whether its bounding box overlaps the drone point cloud. Elements with no overlap are coloured red as not yet built. Checked against site records for 100 columns, beams and slabs, it reached 88.2% accuracy, 89.4% precision and 85.7% recall.</p>
+<div class="tags"><span>UAV</span><span>Photogrammetry</span><span>4D BIM</span><span>Navisworks</span><span>C#</span></div>
+<div class="pills"><a href="https://www.sciencedirect.com/org/science/article/pii/S3067780726000091" target="_blank" rel="noopener">Paper</a></div>
+</div></div>
+<div class="entry"><figure class="ph " data-file="images/research-cnn-uav.webp"><img src="images/research-cnn-uav.webp" alt="CNN detection of structural elements in UAV images" decoding="async"><figcaption><span class="tile-t">CNN detection of structural elements in UAV images</span></figcaption></figure>
+<div class="pub" style="padding:0;border:0">
+<div class="kind">Conference paper · Peer-reviewed</div>
+<h3><a href="https://doi.org/10.2991/978-94-6463-884-4_22" target="_blank" rel="noopener">Automation in construction quality control: Integrating UAV, CNNs, and photogrammetry for structural element detection and measurement precision</a></h3>
+<div class="meta authors"><b>Bhattacharjee, A.</b>, Ahmed, E., &amp; Rana, M. J. · <em>Proceedings of ICERIE 2025</em>, Advances in Engineering Research, pp. 181–189 · Atlantis Press (Springer Nature) · 2025</div>
+<p>UAV images captured at set construction stages are passed to CNN models (PyTorch) that detect beams, columns and slabs and count them per stage. Photogrammetry then measures the detected elements so they can be checked against the design dimensions.</p>
+<div class="tags"><span>CNN</span><span>Computer vision</span><span>UAV</span><span>Quality control</span></div>
+<div class="pills"><a href="https://doi.org/10.2991/978-94-6463-884-4_22" target="_blank" rel="noopener">Paper</a></div>
+</div></div>
+<div class="entry"><figure class="ph " data-file="images/research-fire-detection.webp"><img src="images/research-fire-detection.webp" alt="UAV-based fire detection" decoding="async"><figcaption><span class="tile-t">UAV-based fire detection</span></figcaption></figure>
+<div class="pub" style="padding:0;border:0">
+<div class="kind">Conference paper · Peer-reviewed</div>
+<h3><a href="https://doi.org/10.2991/978-94-6463-884-4_15" target="_blank" rel="noopener">Reducing false alarms in buildings with UAV-based fire detection and monitoring through a cloud-integrated approach</a></h3>
+<div class="meta authors">Ahmed, E., <b>Bhattacharjee, A.</b>, &amp; Anzum, A. · <em>Proceedings of ICERIE 2025</em>, Advances in Engineering Research, pp. 120–127 · Atlantis Press (Springer Nature) · 2025</div>
+<p>When an IoT smoke detector triggers, a UAV flies to the area and streams video to a cloud platform, where computer vision checks smoke motion, smoke density and fire class to confirm or dismiss the alarm before responders are called.</p>
+<div class="tags"><span>UAV</span><span>Fire detection</span><span>Cloud</span><span>Building safety</span></div>
+<div class="pills"><a href="https://doi.org/10.2991/978-94-6463-884-4_15" target="_blank" rel="noopener">Paper</a></div>
+</div></div>
+</section>
+
+<section class="sec" id="research" aria-labelledby="res-h">
+<div class="eyebrow">Current research</div>
+<h2 id="res-h">Research in progress</h2>
+<div class="cur">
+<div class="kind">In progress · Independent research · with two colleagues from BECM, KUET</div>
+<h3>Automated Semantic Enrichment of As-Built BIM with Fire Safety Equipment: Linking Laser-Scan Detections to Inspection Schedules through Space Topology</h3>
+<div class="meta authors">Arnob Adhikary (research lead), <b>Alinda Bhattacharjee</b>, Dorin Namarata Adhikari</div>
+<p>I co-designed and contribute to a two-stage framework that detects fire-safety assets in 360° reality-capture imagery, locates them in the point cloud, and enriches the matching objects in the as-built BIM (IFC) with data from inspection schedules.</p>
+<div class="stats">
+<div><b>1,715</b><span>images in FSE-360, a new 12-class dataset</span></div>
+<div><b>0.61</b><span>mask mAP50–95 on unseen buildings</span></div>
+<div><b>99%</b><span>extinguisher-type accuracy</span></div>
+<div><b>~95%</b><span>exit-sign direction accuracy</span></div>
+</div>
+<ul class="cur-list">
+<li><b>New dataset.</b> Built FSE-360 (1,715 images, 2,234 instances) from 360° video captured in 10+ Dutch buildings, and merged it with public datasets to add classes.</li>
+<li><b>Detection that generalizes.</b> Trained YOLO26 segmentation models on a split held out by location, plus sub-classifiers for extinguisher type (DINOv2 probe) and exit-sign arrow direction (CNN), all evaluated with grouped cross-validation.</li>
+<li><b>Linking to schedules.</b> Developing an LLM-based zero-shot extraction pipeline with an IFC-aligned schema, benchmarked on 30 real contractor inspection schedules, that links records to BIM objects through IfcSpace topology and bipartite graph matching.</li>
+<li><b>End-to-end validation.</b> Testing the full pipeline on a 137-station terrestrial laser scan of a hotel against a manually built point-level ground truth of 114 objects.</li>
+</ul>
+<div class="tags"><span>Python</span><span>YOLO26</span><span>DINOv2</span><span>Instance segmentation</span><span>Point clouds</span><span>LLMs</span><span>Graph matching</span><span>IFC / BIM</span></div>
+</div>
+</section>
+
+<section class="sec" id="projects" aria-labelledby="pr-h">
+<div class="eyebrow">Industry work</div>
+<h2 id="pr-h">Projects</h2>
+<p class="sec-intro">Selected projects from my work on Dutch buildings, grouped by theme. Each follows my usual workflow: calculations, design and drafting on the structural model, prefabrication assemblies, and a bill of materials for take-off and ordering.</p>
+<div class="themes"><a href="#energy"><i class="c-energy"></i>Building Energy &amp; HVAC</a><a href="#prefab"><i class="c-prefab"></i>Prefabrication &amp; Engineering Automation</a><a href="#ifc"><i class="c-ifc"></i>IFC &amp; Digital Construction Models</a></div>
+<h3 class="theme-h" id="energy"><span class="dot c-energy"></span>Building Energy &amp; HVAC</h3><p class="theme-note">Heat-loss, water-flow and ventilation-balance calculations, and the heating, heat-pump and ventilation systems designed from them for Dutch residential buildings to NEN and ISSO standards.</p><p class="theme-link">Method: <a href="technical-note-heat-loss.html">how I calculate heat loss in Vabi Elements</a>. Background: a seminar project on BIM-based building energy performance simulation.</p><article class="entry">
+<figure class="ph vid"><a href="projects/single-family-hvac-plumbing.html" aria-label="Complete HVAC and plumbing design for a single-family house"><video autoplay muted loop playsinline preload="auto" poster="images/single-family-hvac-plumbing-thumb.webp"><source src="images/single-family-hvac-plumbing-thumb.mp4" type="video/mp4"></video></a></figure>
+<div><h3><a href="projects/single-family-hvac-plumbing.html">Complete HVAC and plumbing design for a single-family house</a></h3>
+<div class="meta">Single-family house · 2025</div>
+<div class="tags"><span>Autodesk Revit</span><span>IFC</span><span>Ventilation balance</span><span>Heat pump</span><span>PVT</span></div>
+<p>Complete HVAC and plumbing design for a single-family house, from the architectural input to a coordinated BIM model delivered as IFC, including a PVT solar system.</p>
+<div class="pills"><a href="projects/single-family-hvac-plumbing.html">Project</a><a href="projects/single-family-hvac-plumbing.html#model">3D model</a></div></div>
+</article><article class="entry">
+<figure class="ph " data-file="images/row-houses-heat-pump-design-1.webp"><img src="images/row-houses-heat-pump-design-1.webp" alt="Heat-pump heating, ventilation and plumbing design for a row-house development" decoding="async"><figcaption><span class="tile-t">Row houses</span></figcaption></figure>
+<div><h3><a href="projects/row-houses-heat-pump-design.html">Heat-pump heating, ventilation and plumbing design for a row-house development</a></h3>
+<div class="meta">Row houses · 2025</div>
+<div class="tags"><span>Vabi Elements</span><span>Vabi UO</span><span>Autodesk Revit</span><span>Heat pump</span><span>Prefabrication</span><span>BOM</span></div>
+<p>Full installation design for a row-house development: water-flow, heat-loss and ventilation-balance calculations, heat-pump sizing, and heating, ventilation and plumbing systems carried through to prefabricated assemblies and a bill of materials.</p>
+<div class="pills"><a href="projects/row-houses-heat-pump-design.html">Project</a></div></div>
+</article><article class="entry">
+<figure class="ph " data-file="images/housing-heat-pump-prefab-1.webp"><img src="images/housing-heat-pump-prefab-1.webp" alt="Heat-pump installation design and prefabrication for a housing project" decoding="async"><figcaption><span class="tile-t">Residential housing</span></figcaption></figure>
+<div><h3><a href="projects/housing-heat-pump-prefab.html">Heat-pump installation design and prefabrication for a housing project</a></h3>
+<div class="meta">Residential housing</div>
+<div class="tags"><span>Vabi Elements</span><span>Vabi UO</span><span>Autodesk Revit</span><span>Heat pump</span><span>ACC</span><span>BOM</span></div>
+<p>Heating, heat-pump, ventilation and drainage design based on the full set of calculations, modelled with the heat-pump equipment and prefabricated assemblies, and delivered through Autodesk Construction Cloud.</p>
+<div class="pills"><a href="projects/housing-heat-pump-prefab.html">Project</a></div></div>
+</article><article class="entry">
+<figure class="ph " data-file="images/six-homes-installation-ifc-1.webp"><img src="images/six-homes-installation-ifc-1.webp" alt="Complete installation design for six single-family homes, delivered as an IFC model" decoding="async"><figcaption><span class="tile-t">6 single-family homes</span></figcaption></figure>
+<div><h3><a href="projects/six-homes-installation-ifc.html">Complete installation design for six single-family homes, delivered as an IFC model</a></h3>
+<div class="meta">6 single-family homes · 2026</div>
+<div class="tags"><span>Vabi Elements</span><span>Vabi UO</span><span>Autodesk Revit</span><span>Revit families</span><span>IFC parameters</span><span>ACC</span></div>
+<p>Every system for six homes, from calculations to delivery: heating and heat pump, ventilation with heat recovery, hot and cold water, sanitary and drainage, modelled with custom Revit families and exported to IFC with project parameters.</p>
+<div class="pills"><a href="projects/six-homes-installation-ifc.html">Project</a></div></div>
+</article><article class="entry">
+<figure class="ph " data-file="images/residential-heat-pump-families-1.webp"><img src="images/residential-heat-pump-families-1.webp" alt="Heat-pump heating, ventilation and plumbing design with custom Revit families" decoding="async"><figcaption><span class="tile-t">Residential project</span></figcaption></figure>
+<div><h3><a href="projects/residential-heat-pump-families.html">Heat-pump heating, ventilation and plumbing design with custom Revit families</a></h3>
+<div class="meta">Residential project</div>
+<div class="tags"><span>Vabi Elements</span><span>Vabi UO</span><span>Autodesk Revit</span><span>Revit families</span><span>Heat pump</span><span>Prefabrication</span></div>
+<p>A complete residential installation built from all four calculations, including heat-pump sizing: heating, heat pump, ventilation with heat recovery, hot and cold water, sanitary and drainage, modelled with custom Revit families and prefabricated assemblies.</p>
+<div class="pills"><a href="projects/residential-heat-pump-families.html">Project</a></div></div>
+</article><p class="theme-note">Related reading: <a href="#notes">technical notes on heat-loss calculation and prefabricated timber houses ↓</a></p><h3 class="theme-h" id="prefab"><span class="dot c-prefab"></span>Prefabrication &amp; Engineering Automation</h3><p class="theme-note">Installation designs turned into prefabricated assemblies, production drawings and bills of materials, with Dynamo and pyRevit tools that take repetitive steps out of the workflow.</p><p class="theme-link">Each assembly carries its parts, dimensions, connections and installation order. My automation tools start as a drafted algorithm: read the model elements, apply the engineering rule, and write the result back to the model. Examples are generating complete apartment plumbing assemblies as Revit families with correct connector positions, and checking pipe-to-reducer and Muff spigot connections before production.</p><article class="entry">
+<figure class="ph " data-file="images/apartments-104-mep-prefab-1.webp"><img src="images/apartments-104-mep-prefab-1.webp" alt="MEP installation design and prefabrication for a 104-apartment building" decoding="async"><figcaption><span class="tile-t">104 apartments</span></figcaption></figure>
+<div><h3><a href="projects/apartments-104-mep-prefab.html">MEP installation design and prefabrication for a 104-apartment building</a></h3>
+<div class="meta">104 apartments · 2026</div>
+<div class="tags"><span>Vabi Elements</span><span>Vabi UO</span><span>Autodesk Revit</span><span>Dynamo</span><span>pyRevit</span><span>Clash checking</span><span>BOM</span></div>
+<p>A complete installation for 104 apartments, from calculations and heat-pump sizing to coordinated, clash-checked models, prefabricated assemblies and the bill of materials, with Dynamo and pyRevit used to speed up repetitive modelling.</p>
+<div class="pills"><a href="projects/apartments-104-mep-prefab.html">Project</a></div></div>
+</article><article class="entry">
+<figure class="ph " data-file="images/apartments-heat-pump-unit-prefab-1.webp"><img src="images/apartments-heat-pump-unit-prefab-1.webp" alt="Prefabricated installation around a new-generation heat-pump unit for an apartment project" decoding="async"><figcaption><span class="tile-t">Apartments</span></figcaption></figure>
+<div><h3><a href="projects/apartments-heat-pump-unit-prefab.html">Prefabricated installation around a new-generation heat-pump unit for an apartment project</a></h3>
+<div class="meta">Apartments · 2026</div>
+<div class="tags"><span>Vabi Elements</span><span>Vabi UO</span><span>Autodesk Revit</span><span>pyRevit</span><span>Revit families</span><span>BOM</span></div>
+<p>Installation design and prefabrication built around a sixth-generation heat-pump unit: heat-pump, ventilation, sanitary and drainage systems, custom families for the equipment, and production drawings with a bill of materials.</p>
+<div class="pills"><a href="projects/apartments-heat-pump-unit-prefab.html">Project</a></div></div>
+</article><article class="entry">
+<figure class="ph " data-file="images/apartment-ventilation-drainage-prefab-1.webp"><img src="images/apartment-ventilation-drainage-prefab-1.webp" alt="Prefabricated ventilation, drainage and sanitary installation for an apartment building" decoding="async"><figcaption><span class="tile-t">Apartment building</span></figcaption></figure>
+<div><h3><a href="projects/apartment-ventilation-drainage-prefab.html">Prefabricated ventilation, drainage and sanitary installation for an apartment building</a></h3>
+<div class="meta">Apartment building · 2026</div>
+<div class="tags"><span>Vabi Elements</span><span>Vabi UO</span><span>Autodesk Revit</span><span>pyRevit</span><span>Open-source BIM</span><span>Clash checking</span><span>BOM</span></div>
+<p>Ventilation, drainage and sanitary systems designed from the calculations, coordinated and clash-checked, then broken down into prefabricated assemblies with production drawings and a bill of materials. pyRevit tools and open-source BIM tests supported the workflow.</p>
+<div class="pills"><a href="projects/apartment-ventilation-drainage-prefab.html">Project</a></div></div>
+</article><article class="entry">
+<figure class="ph " data-file="images/retail-ventilation-prefab-dynamo-1.webp"><img src="images/retail-ventilation-prefab-dynamo-1.webp" alt="Ventilation design and prefabrication for a retail building, with Dynamo automation" decoding="async"><figcaption><span class="tile-t">Retail building</span></figcaption></figure>
+<div><h3><a href="projects/retail-ventilation-prefab-dynamo.html">Ventilation design and prefabrication for a retail building, with Dynamo automation</a></h3>
+<div class="meta">Retail building · 2026</div>
+<div class="tags"><span>Vabi Elements</span><span>Vabi UO</span><span>Autodesk Revit</span><span>Dynamo</span><span>ACC</span><span>BOM</span></div>
+<p>Ventilation design for a retail building based on the ventilation balance, modelled in Revit, split into prefabricated assemblies with the help of Dynamo, and delivered through Autodesk Construction Cloud with production drawings and a bill of materials.</p>
+<div class="pills"><a href="projects/retail-ventilation-prefab-dynamo.html">Project</a></div></div>
+</article><article class="entry">
+<figure class="ph " data-file="images/hotel-drainage-sanitary-prefab-1.webp"><img src="images/hotel-drainage-sanitary-prefab-1.webp" alt="Drainage and sanitary installation with prefabricated assemblies for a hotel" decoding="async"><figcaption><span class="tile-t">Hotel</span></figcaption></figure>
+<div><h3><a href="projects/hotel-drainage-sanitary-prefab.html">Drainage and sanitary installation with prefabricated assemblies for a hotel</a></h3>
+<div class="meta">Hotel · 2026</div>
+<div class="tags"><span>Vabi Elements</span><span>Vabi UO</span><span>Autodesk Revit</span><span>Prefabrication</span><span>BOM</span></div>
+<p>Drainage and sanitary design for a hotel, modelled on the structural model and prepared as prefabricated assemblies, with technical drawings and a bill of materials for ordering.</p>
+<div class="pills"><a href="projects/hotel-drainage-sanitary-prefab.html">Project</a></div></div>
+</article><article class="entry">
+<figure class="ph " data-file="images/apartments-prefab-assemblies-1.webp"><img src="images/apartments-prefab-assemblies-1.webp" alt="Prefabricated ventilation, sanitary and drainage assemblies for an apartment building" decoding="async"><figcaption><span class="tile-t">Apartment building</span></figcaption></figure>
+<div><h3><a href="projects/apartments-prefab-assemblies.html">Prefabricated ventilation, sanitary and drainage assemblies for an apartment building</a></h3>
+<div class="meta">Apartment building</div>
+<div class="tags"><span>Vabi Elements</span><span>Autodesk Revit</span><span>Prefabrication</span><span>BOM</span></div>
+<p>Ventilation, sanitary, drainage and rainwater systems for an apartment building, designed from the heat-loss and ventilation-balance calculations on the structural model and delivered as prefabricated assemblies with production drawings and a bill of materials.</p>
+<div class="pills"><a href="projects/apartments-prefab-assemblies.html">Project</a></div></div>
+</article><article class="entry">
+<figure class="ph " data-file="images/apartments-126-mep-model-1.webp"><img src="images/apartments-126-mep-model-1.webp" alt="MEP installation and prefabrication for a 126-apartment residential building" decoding="async"><figcaption><span class="tile-t">126 apartments · 9 levels</span></figcaption></figure>
+<div><h3><a href="projects/apartments-126-mep-model.html">MEP installation and prefabrication for a 126-apartment residential building</a></h3>
+<div class="meta">126 apartments · 9 levels · 2026</div>
+<div class="tags"><span>Vabi Elements</span><span>Vabi UO</span><span>Autodesk Revit</span><span>IFC 2x3</span><span>Prefabrication</span><span>≈40,000 elements</span></div>
+<p>Installation design and prefabrication for a new-build complex of 126 apartments in the Netherlands: calculations, heat pump and ventilation per apartment, drainage, rainwater, water supply and a dry fire riser across nine levels, delivered as an IFC model with prefabricated assemblies and a bill of materials.</p>
+<div class="pills"><a href="projects/apartments-126-mep-model.html">Project</a><a href="projects/apartments-126-mep-model.html#model">3D model</a></div></div>
+</article><article class="entry">
+<figure class="ph " data-file="images/residential-sanitary-prefab-1.webp"><img src="images/residential-sanitary-prefab-1.webp" alt="Prefabricated sanitary assemblies and equipment models for a residential project" decoding="async"><figcaption><span class="tile-t">Residential project</span></figcaption></figure>
+<div><h3><a href="projects/residential-sanitary-prefab.html">Prefabricated sanitary assemblies and equipment models for a residential project</a></h3>
+<div class="meta">Residential project</div>
+<div class="tags"><span>Vabi Elements</span><span>Autodesk Revit</span><span>Prefabrication</span><span>Equipment model</span><span>BOM</span></div>
+<p>Sanitary installation designed on the structural model from the heat-loss and ventilation-balance calculations, modelled with the installation equipment and prepared as prefabricated assemblies with production drawings and a bill of materials.</p>
+<div class="pills"><a href="projects/residential-sanitary-prefab.html">Project</a></div></div>
+</article><h3 class="theme-h" id="ifc"><span class="dot c-ifc"></span>IFC &amp; Digital Construction Models</h3><p class="theme-note">Equipment and installation models built for delivery: heat-pump skids, parameter-rich IFC exports and coordinated models shared through Autodesk Construction Cloud.</p><article class="entry">
+<figure class="ph " data-file="images/apartments-81-heat-pump-skids-ifc-1.webp"><img src="images/apartments-81-heat-pump-skids-ifc-1.webp" alt="Heat-pump skids with IFC parameters for an 81-apartment building" decoding="async"><figcaption><span class="tile-t">81 apartments</span></figcaption></figure>
+<div><h3><a href="projects/apartments-81-heat-pump-skids-ifc.html">Heat-pump skids with IFC parameters for an 81-apartment building</a></h3>
+<div class="meta">81 apartments · 2026</div>
+<div class="tags"><span>Autodesk Revit</span><span>IFC parameters</span><span>Dynamo</span><span>pyRevit</span><span>ACC</span><span>BOM</span></div>
+<p>Heat-pump equipment sized and modelled as prefabricated skids for 81 apartments, exported to IFC with the parameters needed downstream, delivered through Autodesk Construction Cloud, and documented with production drawings and a bill of materials.</p>
+<div class="pills"><a href="projects/apartments-81-heat-pump-skids-ifc.html">Project</a></div></div>
+</article><article class="entry">
+<figure class="ph " data-file="images/heat-pump-skid-fusion-1.webp"><img src="images/heat-pump-skid-fusion-1.webp" alt="Heat-pump installation skid for row houses, designed in Fusion 360" decoding="async"><figcaption><span class="tile-t">Equipment skid for row houses</span></figcaption></figure>
+<div><h3><a href="projects/heat-pump-skid-fusion.html">Heat-pump installation skid for row houses, designed in Fusion 360</a></h3>
+<div class="meta">Equipment skid for row houses · 2025–2026</div>
+<div class="tags"><span>Fusion 360</span><span>Heat pump</span><span>Production drawings</span><span>BOM</span></div>
+<p>A prefabricated heat-pump installation skid for row houses, modelled in Fusion 360 and documented with production drawings, technical drawings and a bill of materials.</p>
+<div class="pills"><a href="projects/heat-pump-skid-fusion.html">Project</a></div></div>
+</article><article class="entry">
+<figure class="ph " data-file="images/compact-skid-redesign-1.webp"><img src="images/compact-skid-redesign-1.webp" alt="Lowered, compact heat-pump skid redesign" decoding="async"><figcaption><span class="tile-t">Heat-pump skid</span></figcaption></figure>
+<div><h3><a href="projects/compact-skid-redesign.html">Lowered, compact heat-pump skid redesign</a></h3>
+<div class="meta">Heat-pump skid · 2026</div>
+<div class="tags"><span>Fusion 360</span><span>Heat pump</span><span>Equipment design</span><span>BOM</span></div>
+<p>Redesign of a standard heat-pump skid into a lower, more compact version that fits a restricted installation space, with the hot-water cylinder moved beside the skid, pipework re-routed and the bill of materials updated to match the model.</p>
+<div class="pills"><a href="projects/compact-skid-redesign.html">Project</a></div></div>
+</article><article class="entry">
+<figure class="ph " data-file="images/residential-installation-ifc-prefab-1.webp"><img src="images/residential-installation-ifc-prefab-1.webp" alt="Heat-pump installation design delivered as a parameter-rich IFC model with prefabrication" decoding="async"><figcaption><span class="tile-t">Residential project</span></figcaption></figure>
+<div><h3><a href="projects/residential-installation-ifc-prefab.html">Heat-pump installation design delivered as a parameter-rich IFC model with prefabrication</a></h3>
+<div class="meta">Residential project</div>
+<div class="tags"><span>Vabi Elements</span><span>Vabi UO</span><span>Autodesk Revit</span><span>IFC parameters</span><span>Prefabrication</span><span>BOM</span></div>
+<p>Heating, heat pump, ventilation, water and drainage designed from the full set of calculations, then modelled, prefabricated and exported to IFC with the parameters needed downstream, together with production drawings and a bill of materials.</p>
+<div class="pills"><a href="projects/residential-installation-ifc-prefab.html">Project</a></div></div>
+</article>
+</section>
+
+<section class="sec" id="automation" aria-labelledby="au-h">
+<div class="eyebrow">How I automate</div>
+<h2 id="au-h">Automation tools</h2>
+<p class="sec-intro">Eight Revit tools I use in my daily work. Each one starts as a drafted algorithm; the diagrams show the inputs I control, the fixed rules and the steps inside the Python node.</p>
+<div class="tools"><a class="tool-card" href="automation.html#shaft-placement"><img src="images/automation/shaft-placement-flow.webp" alt="Shaft-based element placement – algorithm" loading="lazy"><span class="tool-k">A · Dynamo</span><b>Shaft-based element placement</b><span class="tool-s">Elements are placed in every shaft at the right level and offset, read directly from the linked structural model.</span></a><a class="tool-card" href="automation.html#clash-free-routing"><img src="images/automation/clash-free-routing-flow.webp" alt="Clash-free sewage and ventilation routing – algorithm" loading="lazy"><span class="tool-k">B · Dynamo</span><b>Clash-free sewage and ventilation routing</b><span class="tool-s">Pipes and ducts are routed from the calculation sizes, moved away from clashes, and every connection and eccentricity is checked.</span></a><a class="tool-card" href="automation.html#product-swap"><img src="images/automation/product-swap-flow.webp" alt="Product swap: Wavin ↔ Geberit – algorithm" loading="lazy"><span class="tool-k">C · Dynamo</span><b>Product swap: Wavin ↔ Geberit</b><span class="tool-s">A whole system is switched between Wavin and Geberit products by size, and every connection is checked again afterwards.</span></a><a class="tool-card" href="automation.html#connection-checker"><img src="images/automation/connection-checker-flow.webp" alt="Connection checker for prefab assemblies – algorithm" loading="lazy"><span class="tool-k">D · Dynamo</span><b>Connection checker for prefab assemblies</b><span class="tool-s">Every connector in a prefab assembly is checked for open ends, size mismatches, reducers and Muff spigot direction before production.</span></a><a class="tool-card" href="automation.html#assembly-families"><img src="images/automation/assembly-families-flow.webp" alt="Apartment plumbing assemblies as Revit families – algorithm" loading="lazy"><span class="tool-k">E · Dynamo</span><b>Apartment plumbing assemblies as Revit families</b><span class="tool-s">A modelled apartment plumbing assembly is turned into a Revit family with every connector in the right position, size and direction.</span></a><a class="tool-card" href="automation.html#duct-tagging"><img src="images/automation/duct-tagging-flow.webp" alt="Duct tagging tool – algorithm" loading="lazy"><span class="tool-k">F · pyRevit</span><b>Duct tagging tool</b><span class="tool-s">Ducts in the active view are tagged by system and size with the right tag type, skipping short or already tagged ducts.</span></a><a class="tool-card" href="automation.html#sheet-renumbering"><img src="images/automation/sheet-renumbering-flow.webp" alt="Sheet renumbering – algorithm" loading="lazy"><span class="tool-k">G · Dynamo</span><b>Sheet renumbering</b><span class="tool-s">Sheets are renumbered in order with the project prefix, using temporary numbers first so no number is ever duplicated.</span></a><a class="tool-card" href="automation.html#bom-export"><img src="images/automation/bom-export-flow.webp" alt="Bill of materials export – algorithm" loading="lazy"><span class="tool-k">H · Dynamo</span><b>Bill of materials export</b><span class="tool-s">All parts of each prefab assembly are collected, grouped and exported as a bill of materials for take-off and ordering.</span></a></div>
+<p class="theme-link" style="margin-top:14px"><a href="automation.html">Open all workflows and algorithms →</a></p>
+</section>
+
+<section class="sec" id="notes" aria-labelledby="nt-h">
+<div class="eyebrow">Documentation</div>
+<h2 id="nt-h">Technical notes</h2>
+<p class="sec-intro">Longer write-ups of the engineering behind my project work: the calculation method I use for heat loss, and the technical basis for installation models of prefabricated timber houses.</p>
+<article class="entry note-card">
+<figure class="ph " data-file="images/technical-notes-1.webp"><img src="images/technical-notes-1.webp" alt="Heat-loss calculation for HVAC system sizing: room-by-room heating and cooling demand in Vabi Elements" decoding="async"><figcaption><span class="tile-t">Heat-loss calculation for HVAC system sizing: room-by-room heating and cooling demand in Vabi Elements</span></figcaption></figure>
+<div><div class="kind">Technical note · Service · Heat-loss calculation</div>
+<h3><a href="technical-note-heat-loss.html">Heat-loss calculation for HVAC system sizing: room-by-room heating and cooling demand in Vabi Elements</a></h3>
+<div class="meta">Vabi Elements · NEN-EN 12831 · ISSO 51 / 53 / 57</div>
+<p>I carry out room-by-room heat-loss calculations in Vabi Elements to determine the heating capacity each room needs, as a traceable basis for HVAC system sizing. Each calculation takes into account geometry and orientation, construction Rc-values, window and door U-values, ventilation, infiltration, indoor and outdoor design temperatures, thermal bridges and system losses. Calculations follow NEN-EN 12831 and ISSO 51 / 53 / 57.</p>
+<div class="tags"><span>heat-loss calculation</span><span>heating demand</span><span>cooling load</span><span>Vabi Elements</span><span>NEN-EN 12831</span></div>
+<div class="pills"><a href="technical-note-heat-loss.html">Read the full note →</a></div></div>
+</article><article class="entry note-card">
+<figure class="ph " data-file="images/technical-notes-2.webp"><img src="images/technical-notes-2.webp" alt="Prefabricated modular timber single-family houses: technical basis for HVAC and plumbing installation modelling" decoding="async"><figcaption><span class="tile-t">Prefabricated modular timber single-family houses: technical basis for HVAC and plumbing installation modelling</span></figcaption></figure>
+<div><div class="kind">Technical note · Project documentation · HVAC &amp; plumbing installation modelling</div>
+<h3><a href="technical-note-prefab-timber-houses.html">Prefabricated modular timber single-family houses: technical basis for HVAC and plumbing installation modelling</a></h3>
+<div class="meta">Compiled from the manufacturer’s 2025 technical specification · Client, product and project names withheld</div>
+<p>This note documents the technical parameters that governed the HVAC and plumbing installation models produced for 50+ prefabricated single-family houses in the Netherlands. The houses are factory-built timber-frame dwellings with cross-laminated timber (CLT) upper floors and a prefabricated concrete ground floor, delivered to site at finished level. Ten ground-bound variants in two typologies (one-storey and two-storey, both with pitched roofs) span 80–155 m² gross floor area. All dwellings are all-electric: a heat pump supplies underfloor heating and domestic hot water via a buffer vessel, ventilation is balanced with heat recovery, and roof-integrated PV supplies on-site generation. Design targets include envelope Rc values of 6.3 / 4.7 / 4.0 m²K/W (roof / façade / floor), airtightness qv;10 ≤ 0.4 dm³/s·m², energy label A+++ or better and an environmental performance (MPG) below 0.5. The models were coordinated to Dutch NEN and ISSO requirements.</p>
+<div class="tags"><span>prefabrication</span><span>modular timber housing</span><span>CLT</span><span>all-electric</span><span>heat pump</span></div>
+<div class="pills"><a href="technical-note-prefab-timber-houses.html">Read the full note →</a></div></div>
+</article>
+</section>
+
+<section class="sec" id="experience" aria-labelledby="ex-h">
+<div class="eyebrow">Experience</div>
+<h2 id="ex-h">Experience &amp; education</h2>
+<div class="timeline">
+<div class="tl"><div class="when">Jan 2025 – present</div><div><img class="org-logo" src="images/logo-hawarit.png" alt="HawarIT logo" loading="lazy" onerror="this.remove()"><h3>BIM System Engineer II · HawarIT</h3><div class="meta">Remote back-office engineering for projects in the Netherlands</div>
+<ul><li>Heating, ventilation and plumbing design to NEN and ISSO standards, including heat-pump installations and heat-recovery ventilation.</li>
+<li>More than 300 heat-loss calculations in Vabi Elements, plus water-flow (Vabi UO) and ventilation-balance calculations.</li>
+<li>Prefabricated assemblies, production drawings and bills of materials for 7+ multistorey residential and commercial projects, including a 23-storey building.</li>
+<li>Dynamo and pyRevit automation; model delivery through IFC and Autodesk Construction Cloud.</li>
+<li>Joined at the start of the Dutch housing project; trained new colleagues as the team grew from two to seven.</li></ul></div></div>
+<div class="tl"><div class="when">Ongoing</div><div><img class="org-logo" src="images/logo-geoborg.png" alt="GeoBORG logo" loading="lazy" onerror="this.remove()"><h3>Geo-ICT Engineer · GeoBORG</h3><div class="meta">Remote, the Netherlands</div>
+<ul><li>Responsible project engineer for heat-loss calculations, building geometric and heat-loss models in Vabi Elements.</li></ul></div></div>
+<div class="tl"><div class="when">2019 – 2024</div><div><img class="org-logo" src="images/logo-kuet.png" alt="KUET logo" loading="lazy" onerror="this.remove()"><h3>B.Sc. in Building Engineering and Construction Management · KUET</h3><div class="meta">Khulna University of Engineering &amp; Technology, Bangladesh · Technical Scholarship for four consecutive years</div>
+<ul><li>Undergraduate thesis: UAV photogrammetry and BIM for periodic construction progress monitoring, published in <em>Civil Engineering Sciences</em> (2026).</li><li>Seminar project: application of BIM in building energy performance simulation (BEPS).</li><li>Relevant coursework: Building Engineering Systems; Climate and Architectural Design; Acoustics and Lighting; Green Building and Environmental Technology; Building Information Modeling; Numerical Analysis and Computer Programming.</li></ul></div></div>
+<div class="tl"><div class="when">Training</div><div><img class="org-logo" src="images/logo-buet.png" alt="BUET logo" loading="lazy" onerror="this.remove()"><h3>Applied Machine Learning · BUET (IAC)</h3><div class="meta">4.00 / 4.00 · supervised and unsupervised learning, DNN, CNN, RNN, Transformers, model evaluation</div>
+<h3 style="margin-top:10px">Computer Science Fundamentals · Phitron</h3><div class="meta">Fall 2024</div></div></div>
+<div class="tl"><div class="when">2022 – 2024</div><div><img class="org-logo" src="images/logo-kuet.png" alt="KUET logo" loading="lazy" onerror="this.remove()"><h3>Leadership · BECM Technical Club and BUILTECH FEST 5.0, KUET</h3><div class="meta">Vice President, Program Coordinator and Organizing Secretary: Revit, AutoCAD and ETABS training for junior students; event organisation and drone videography</div></div></div>
+</div>
+</section>
+
+<section class="sec" id="skills" aria-labelledby="sk-h">
+<div class="eyebrow">Tools</div>
+<h2 id="sk-h">Skills</h2>
+<dl class="skills">
+<dt>Building energy</dt><dd>Vabi Elements (heat loss), Vabi UO (water flow), ventilation balance, heat-pump sizing</dd>
+<dt>BIM &amp; MEP</dt><dd>Autodesk Revit (HVAC/MEP, prefabrication), Dynamo, pyRevit, Navisworks, Autodesk Construction Cloud, IFC</dd>
+<dt>Equipment design</dt><dd>Fusion 360</dd>
+<dt>Reality capture</dt><dd>UAV operation, DroneDeploy, RealityCapture, photogrammetry, point clouds</dd>
+<dt>Programming &amp; ML</dt><dd>Python, C#, C++; scikit-learn, PyTorch, NumPy, pandas</dd>
+<dt>Other</dt><dd>AutoCAD, ETABS, Primavera P6, MS Project, SketchUp, Enscape, Lumion</dd>
+</dl>
+</section>
+
+<section class="sec" id="contact" aria-labelledby="ct-h">
+<div class="eyebrow">Contact</div>
+<h2 id="ct-h">Get in touch</h2>
+<div class="contact">
+<div><p>I am open to funded graduate research for Fall 2027, research collaborations and BIM engineering opportunities. Send a message and I will reply by email.</p>
+<div class="icons"><a href="mailto:alinda.bhattacharjee.aec@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:#EA4335"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>Email</a><a href="https://scholar.google.com/citations?user=PA7FRkMAAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:#4285F4"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>Google Scholar</a><a href="https://orcid.org/0009-0008-6261-5939" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:#A6CE39"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg>ORCID</a><a href="https://www.linkedin.com/in/alinda025" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:#0A66C2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a><a href="https://x.com/AlindaBhattach2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>X</a><a href="https://www.youtube.com/@BIM_Mentor_AEC" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a></div></div>
+<form class="gform" id="gform" action="https://formspree.io/f/xzedvqdp" method="POST" novalidate>
+<label for="gf-name">Name<input id="gf-name" name="name" type="text" autocomplete="name" required></label>
+<label for="gf-email">Email address<input id="gf-email" name="email" type="email" autocomplete="email" required></label>
+<label for="gf-subject">Subject<input id="gf-subject" name="subject" type="text"></label>
+<label for="gf-msg">Message<textarea id="gf-msg" name="message" required></textarea></label>
+<div class="hp" aria-hidden="true"><label>Leave this field empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+<div><button class="btn" type="submit">Send message</button></div>
+<div class="form-msg" id="form-msg" role="status"></div>
+</form>
+</div>
 </section>
 </main>
-
-<footer>
-  <div class="wrap"><div class="fbase"><span>© 2026 Alinda Bhattacharjee</span><span class="brand" style="font-size:18px">Alinda<span class="dot">.B</span></span></div></div>
-  <div class="vcount" id="vcount" hidden>Total visits: <span id="vcount-n"></span></div>
-</footer>
-
-<script>
-(function(){
-  const root=document.documentElement,btn=document.getElementById('themeBtn'),lbl=document.getElementById('themeLbl');
-  function apply(t){root.setAttribute('data-theme',t);const d=t==='dark';btn.setAttribute('aria-pressed',String(d));lbl.textContent=d?'Light mode':'Dark mode';}
-  let saved=null;try{saved=localStorage.getItem('ab-theme');}catch(e){}
-  apply(saved==='dark'?'dark':'light');
-  btn.addEventListener('click',()=>{const t=root.getAttribute('data-theme')==='dark'?'light':'dark';apply(t);try{localStorage.setItem('ab-theme',t);}catch(e){}});
-})();
-
-
-
-
-
-
-(function(){
-  const tabs=[...document.querySelectorAll('.atabs [role=tab]')];
-  function sel(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});}
-  tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(t));t.addEventListener('keydown',e=>{let k=null;if(e.key==='ArrowRight')k=(i+1)%tabs.length;if(e.key==='ArrowLeft')k=(i-1+tabs.length)%tabs.length;if(k!==null){e.preventDefault();sel(tabs[k]);tabs[k].focus();}});});
-  document.querySelectorAll('.acard [data-cite-text]').forEach(b=>b.addEventListener('click',()=>{const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Cite',1500);};try{navigator.clipboard.writeText(b.dataset.citeText).then(done,()=>{});}catch(e){}}));
-  document.querySelectorAll('a[href="#pub0"],a[href="#pub1"],a[href="#pub2"]').forEach(a=>a.addEventListener('click',()=>sel(tabs[0])));
-})();
-
-</script>
-
-<!-- ================= SITE SETTINGS: edit these three values only ================= -->
-<script>
-window.SITE_CONFIG = {
-  formspreeFormId: "xzedvqdp",      /* e.g. "xyzabcde"  (from formspree.io/f/xyzabcde)          */
-  goatcounterCode: "alinda",      /* e.g. "alindab"   (from https://alindab.goatcounter.com) */
-  ga4MeasurementId: "G-Y8FEJTMM81" /* optional, e.g. "G-XXXXXXXXXX" (Google Analytics 4)      */
-};
-</script>
-<!-- ============================================================================== -->
-<script>
-/* Get in Touch form (Formspree, AJAX) */
-(function(){
-  var cfg=window.SITE_CONFIG||{}, f=document.getElementById('gform'); if(!f) return;
-  var st=document.getElementById('gf-status'), btn=document.getElementById('gf-send'), t0=Date.now();
-  var fields={name:[2,'Please enter your name.'],email:[0,'Please enter a valid email address.'],subject:[3,'Please enter a subject.'],message:[10,'Please write a message of at least 10 characters.']};
-  function check(k){var el=document.getElementById('gf-'+k),v=el.value.trim(),ok=k==='email'?/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v):v.length>=fields[k][0];
-    el.setAttribute('aria-invalid',ok?'false':'true');document.getElementById('gf-'+k+'-e').textContent=ok?'':fields[k][1];return ok;}
-  Object.keys(fields).forEach(function(k){document.getElementById('gf-'+k).addEventListener('blur',function(){if(this.value)check(k);});});
-  function say(msg,cls){st.textContent=msg;st.className='gform-status '+(cls||'');}
-  f.addEventListener('submit',function(e){
-    e.preventDefault(); say('');
-    var ok=Object.keys(fields).map(check).every(Boolean);
-    if(!ok){say('Please correct the highlighted fields.','bad');return;}
-    if(document.getElementById('gf-gotcha').value||Date.now()-t0<3000){say('Your message could not be sent. Please try again in a moment.','bad');return;}
-    if(!cfg.formspreeFormId){say('The message form is not available right now. Please try again later or contact me on LinkedIn.','bad');return;}
-    document.getElementById('gf-_subject').value='Website message: '+document.getElementById('gf-subject').value.trim();
-    btn.disabled=true; btn.textContent='Sending…';
-    fetch('https://formspree.io/f/'+encodeURIComponent(cfg.formspreeFormId),{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
-      .then(function(r){return r.json().catch(function(){return {};}).then(function(d){return {ok:r.ok,d:d};});})
-      .then(function(x){
-        if(x.ok){f.reset();Object.keys(fields).forEach(function(k){document.getElementById('gf-'+k).removeAttribute('aria-invalid');});
-          say('Thank you. Your message has been sent, and I will reply by email.','ok');}
-        else{var m=(x.d&&x.d.errors||[]).map(function(e){return e.message;}).join(' ');
-          say('Sorry, your message could not be sent'+(m?' ('+m+')':'')+'. Please try again later or contact me on LinkedIn.','bad');}
-      })
-      .catch(function(){say('Sorry, your message could not be sent because of a network problem. Please try again later or contact me on LinkedIn.','bad');})
-      .then(function(){btn.disabled=false;btn.textContent='Send Message';});
-  });
-})();
-/* Analytics: GoatCounter (public total + private dashboard) and optional GA4 (engagement time) */
-(function(){
-  var cfg=window.SITE_CONFIG||{}, code=(cfg.goatcounterCode||'').trim();
-  if(code && /^[a-z0-9-]+$/i.test(code)){
-    var base='https://'+code+'.goatcounter.com';
-    var s=document.createElement('script'); s.async=true; s.src='https://gc.zgo.at/count.js';
-    s.setAttribute('data-goatcounter',base+'/count');
-    s.onload=function(){
-      /* record which sections are viewed (aggregated events, no personal data) */
-      if(!('IntersectionObserver' in window)||!window.goatcounter) return;
-      var seen={}, io=new IntersectionObserver(function(es){es.forEach(function(en){
-        var id=en.target.id; if(en.isIntersecting&&!seen[id]){seen[id]=1;
-          try{window.goatcounter.count({path:'section-'+id,title:'Section: '+id,event:true});}catch(e){}}});},{threshold:0.4});
-      document.querySelectorAll('main > section[id], #bim-model, #bim-model-2').forEach(function(el){io.observe(el);});
-    };
-    document.body.appendChild(s);
-    fetch(base+'/counter/TOTAL.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
-      if(d&&d.count){document.getElementById('vcount-n').textContent=d.count;document.getElementById('vcount').hidden=false;}
-    }).catch(function(){});
-  }
-  var ga=(cfg.ga4MeasurementId||'').trim();
-  if(/^G-[A-Z0-9]+$/.test(ga)){
-    var g=document.createElement('script'); g.async=true; g.src='https://www.googletagmanager.com/gtag/js?id='+ga; document.head.appendChild(g);
-    window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments);};
-    gtag('js',new Date()); gtag('config',ga,{allow_google_signals:false,allow_ad_personalization_signals:false});
-  }
-})();
-</script>
-
+<footer><div class="wrap"><span>© 2026 Alinda Bhattacharjee</span><span>Client names are withheld on all project pages. <a href="#about">Back to top ↑</a></span></div></footer>
+<script src="site.js"></script>
 </body></html>
