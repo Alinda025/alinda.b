@@ -78,22 +78,22 @@
   }
 
 
-  // Project image slideshows: cross-fade every few seconds, pause on hover/focus or off-screen,
-  // no automatic movement for visitors who reduce motion.
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Project image slideshows: start cross-fading as soon as they scroll into view,
+  // pause on hover/focus or off-screen.
   document.querySelectorAll('[data-slides]').forEach((fig,fi)=>{
     const imgs=[...fig.querySelectorAll('img')], dots=[...fig.querySelectorAll('.s-dots button')];
     let i=0, timer=null, hold=false, seen=false;
     const show=n=>{i=(n+imgs.length)%imgs.length;imgs.forEach((im,k)=>im.classList.toggle('on',k===i));dots.forEach((d,k)=>d.setAttribute('aria-current',k===i?'true':'false'));};
-    const stop=()=>{clearInterval(timer);timer=null;};
-    const start=()=>{if(still||hold||!seen||timer)return;timer=setInterval(()=>show(i+1),4200);};
+    const stop=()=>{clearInterval(timer);timer=null;clearTimeout(kick);kick=null;};
+    let kick=null;
+    const start=(delay=1200)=>{if(hold||!seen||timer||kick)return;kick=setTimeout(()=>{kick=null;if(hold||!seen)return;show(i+1);timer=setInterval(()=>show(i+1),3200);},delay);};
     dots.forEach((d,k)=>d.addEventListener('click',e=>{e.preventDefault();show(k);stop();start();}));
     fig.querySelector('.s-prev')?.addEventListener('click',()=>{show(i-1);stop();start();});
     fig.querySelector('.s-next')?.addEventListener('click',()=>{show(i+1);stop();start();});
     fig.addEventListener('mouseenter',()=>{hold=true;stop();}); fig.addEventListener('mouseleave',()=>{hold=false;start();});
     fig.addEventListener('focusin',()=>{hold=true;stop();}); fig.addEventListener('focusout',()=>{hold=false;start();});
     if('IntersectionObserver' in window){
-      new IntersectionObserver(es=>{seen=es[0].isIntersecting; if(seen) setTimeout(start,(fi%4)*900); else stop();},{threshold:.4}).observe(fig);
+      new IntersectionObserver(es=>{seen=es[0].isIntersecting; if(seen) start(900+(fi%3)*350); else stop();},{threshold:.25}).observe(fig);
     } else {seen=true;start();}
     document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});
   });

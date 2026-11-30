@@ -372,7 +372,7 @@ body.wide .wrap{max-width:1100px}
 .s-prev{left:10px}.s-next{right:10px}
 .slides:hover .s-nav,.s-nav:focus-visible{opacity:1}
 @media (hover:none){.s-nav{opacity:.85}}
-@media (prefers-reduced-motion:reduce){.slides img{transition:none}}
+@media (prefers-reduced-motion:reduce){.slides img{transition:opacity .6s ease!important}}
 /* motion */
 :root{--ease:cubic-bezier(.2,.7,.2,1)}
 .nav a{position:relative}
