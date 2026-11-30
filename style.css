@@ -58,6 +58,7 @@ h3{font-size:1.2rem}
 .icons a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:7px;padding:6px 11px;font-size:.85rem;color:var(--fg);background:var(--surface)}
 .icons a:hover{border-color:var(--link);text-decoration:none}
 .icons svg{width:16px;height:16px;fill:currentColor}
+@media (min-width:900px){.icons{gap:6px}.icons a{padding:6px 8px;font-size:.8rem;gap:5px}}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:12px}
 .facts div{background:var(--surface);padding:14px 16px}
 .facts b{display:block;font-family:var(--display);font-size:1.6rem;font-variant-numeric:tabular-nums}
