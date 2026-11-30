@@ -77,6 +77,27 @@
     addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true}); upd();
   }
 
+
+  // Project image slideshows: cross-fade every few seconds, pause on hover/focus or off-screen,
+  // no automatic movement for visitors who reduce motion.
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-slides]').forEach((fig,fi)=>{
+    const imgs=[...fig.querySelectorAll('img')], dots=[...fig.querySelectorAll('.s-dots button')];
+    let i=0, timer=null, hold=false, seen=false;
+    const show=n=>{i=(n+imgs.length)%imgs.length;imgs.forEach((im,k)=>im.classList.toggle('on',k===i));dots.forEach((d,k)=>d.setAttribute('aria-current',k===i?'true':'false'));};
+    const stop=()=>{clearInterval(timer);timer=null;};
+    const start=()=>{if(still||hold||!seen||timer)return;timer=setInterval(()=>show(i+1),4200);};
+    dots.forEach((d,k)=>d.addEventListener('click',e=>{e.preventDefault();show(k);stop();start();}));
+    fig.querySelector('.s-prev')?.addEventListener('click',()=>{show(i-1);stop();start();});
+    fig.querySelector('.s-next')?.addEventListener('click',()=>{show(i+1);stop();start();});
+    fig.addEventListener('mouseenter',()=>{hold=true;stop();}); fig.addEventListener('mouseleave',()=>{hold=false;start();});
+    fig.addEventListener('focusin',()=>{hold=true;stop();}); fig.addEventListener('focusout',()=>{hold=false;start();});
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(es=>{seen=es[0].isIntersecting; if(seen) setTimeout(start,(fi%4)*900); else stop();},{threshold:.4}).observe(fig);
+    } else {seen=true;start();}
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});
+  });
+
   const f=document.getElementById('gform');
   if(f){
     const msg=document.getElementById('form-msg');
